@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভৌত বিজ্ঞান — পড়ার গাছ</title>
+<meta name="claude:search" content="A printable Bengali-language study tree for physical science (ভৌত বিজ্ঞান), splitting into physics and chemistry with numbered chapters and sub-topics joined by tree lines. It is laid out as an A4 sheet in two coloured columns, blue for physics and orange for chemistry, ready to print. Also called a syllabus map, mind map, topic tree or revision chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy revision chart for a school student
+   IDEA: a printed syllabus tree pinned above a study desk
+   PICTURE: the tree itself — root, a trunk splitting into subject columns, numbered chapters with sub-topics on elbow lines
+   COLOUR and TYPE: white paper, navy ink; physics blue, chemistry orange; Tiro Bangla for headings, Hind Siliguri for text
+   LAYOUT: one A4 sheet, two columns that grow downward so many branches still fit and print */
+@page{size:A4;margin:12mm}
+:root{color-scheme:light dark;--desk:light-dark(#e6e9ef,#191c23);
+  --paper:#fff;--ink:#1b2235;--mute:#5e677b;--line:#8b95a9;--root:#1b2235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);font:16px/1.4 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+.hint{max-width:210mm;margin:20px auto 12px;padding:0 16px;color:light-dark(#4b5466,#a3abbd);font-size:14px}
+.sheet{width:min(210mm,100% - 24px);margin:0 auto 32px;background:var(--paper);color:var(--ink);
+  padding:clamp(18px,4vw,14mm) clamp(14px,3.5vw,13mm);border-radius:4px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+
+/* header + root */
+.top{text-align:center}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 8px}
+.root{display:inline-block;background:var(--root);color:#fff;font:400 clamp(26px,5vw,34px)/1.15 "Tiro Bangla",serif;padding:10px 34px;border-radius:14px}
+.trunk{width:2px;height:20px;background:var(--line);margin:0 auto}
+
+/* subject columns */
+.subjects{--n:2;--gap:10mm;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--gap);position:relative;padding-top:20px}
+.subjects::before{content:"";position:absolute;top:0;height:2px;background:var(--line);
+  left:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)))}
+.col{position:relative}
+.col::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line);transform:translateX(-1px)}
+.phy{--c:#1f5fbf;--cbg:#eaf1fd}
+.che{--c:#cf5c0c;--cbg:#fdf0e6}
+.subj{display:block;text-align:center;background:var(--c);color:#fff;font:400 22px/1.2 "Tiro Bangla",serif;padding:8px 12px;border-radius:10px;margin-left:0}
+
+/* indented tree with elbow lines */
+.tree,.tree ul{list-style:none;margin:0;padding:0 0 0 22px}
+.tree{padding-left:20px;margin-left:16px;counter-reset:ch}
+.tree li{position:relative;padding:5px 0 0}
+.tree li::before{content:"";position:absolute;left:-15px;top:0;bottom:0;border-left:2px solid var(--c)}
+.tree li:last-child::before{bottom:auto;height:var(--mid)}
+.tree li::after{content:"";position:absolute;left:-15px;top:var(--mid);width:12px;border-top:2px solid var(--c)}
+.tree>li{--mid:22px;counter-increment:ch;break-inside:avoid}
+.tree>li:first-child{padding-top:12px}.tree>li:first-child{--mid:29px}
+.tree ul li{--mid:18px}
+.tree ul li::before,.tree ul li::after{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.tree ul ul li{--mid:15px}
+
+.ch{display:inline-block;max-width:100%;background:var(--cbg);border:1.5px solid var(--c);border-radius:8px;padding:4px 12px;font-weight:600;font-size:16px;line-height:22px}
+.ch::before{content:counter(ch,bengali) ". ";color:var(--c);font-weight:700}
+.tp{display:inline-block;max-width:100%;border:1px solid #d5dae4;border-radius:6px;padding:2px 9px;font-size:14.5px;line-height:20px;background:#fff}
+.tree ul ul .tp{border:0;padding:1px 4px;font-size:13.5px;line-height:18px;color:var(--mute)}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 0 16px}
+
+.foot{margin-top:9mm;padding-top:6px;border-top:1px dashed #cfd5df;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+
+@media(max-width:620px){
+  .subjects{grid-template-columns:minmax(0,1fr);gap:22px}
+  .subjects::before,.col::before{display:none}
+}
+@media print{
+  body{background:#fff}
+  .hint{display:none}
+  .sheet{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  .subjects{--gap:8mm;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:0 var(--gap)}
+  .subjects::before,.col::before{display:block!important}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <div class="root" id="root"></div>
+    <div class="trunk"></div>
+  </header>
+  <section class="subjects" id="subjects"></section>
+  <footer class="foot"><span>নাম: ______________________</span><span>তারিখ: ____________</span></footer>
+</main>
+<script>
+{
+/* ===== এখানে বিষয়বস্তু লেখা হবে (content goes here) =====
+   প্রতিটি বিষয়ে children-এর ভেতরে অধ্যায়, অধ্যায়ের children-এ টপিক। */
+const DATA = {
+  name: "ভৌত বিজ্ঞান",
+  children: [
+    { name: "পদার্থবিদ্যা", cls: "phy", children: [
+      { name: "পরিবেশ", children: [
+        { name: "বায়ুস্তর", children: [
+          { name: "ট্রপোস্ফিয়ার" },
+          { name: "স্ট্র্যাটোস্ফিয়ার", children: [
+            { name: "ওজোনোস্ফিয়ার" }
+          ]},
+          { name: "থার্মোস্ফিয়ার" },
+          { name: "মেসোস্ফিয়ার" },
+          { name: "এক্সোস্ফিয়ার" },
+          { name: "ম্যাগনেটোস্ফিয়ার" }
+        ]},
+        { name: "গ্রিনহাউস এফেক্ট" },
+        { name: "শক্তির ব্যবহার" }
+      ]},
+      { name: "গ্যাসের আচরণ", children: [
+        { name: "আদর্শ গ্যাস", children: [
+          { name: "গ্যাসের চাপ ও আয়তন" },
+          { name: "গ্যাসের উষ্ণতা ও আয়তন" },
+          { name: "গ্যাসের মোল সংখ্যা ও আয়তন" },
+          { name: "আদর্শ গ্যাস সমীকরণ" }
+        ]},
+        { name: "আণবিক স্তরে গ্যাসের আচরণ", children: [
+          { name: "গতীয় তত্ত্ব" },
+          { name: "ব্যাপন" }
+        ]},
+        { name: "বাস্তব গ্যাস" }
+      ]},
+      { name: "আলো", children: [
+        { name: "দর্পণ (অবতল, উত্তল)", children: [
+          { name: "জ্যামিতি" },
+          { name: "প্রতিফলন" },
+          { name: "রশ্মিচিত্র" },
+          { name: "ব্যবহার" }
+        ]},
+        { name: "প্রতিসরণ", children: [
+          { name: "সূত্র" },
+          { name: "প্রতিসরাঙ্ক" },
+          { name: "কৌণিক বিচ্যুতি" },
+          { name: "কাচের স্ল্যাব" },
+          { name: "প্রিজম" }
+        ]},
+        { name: "লেন্স (অবতল, উত্তল)", children: [
+          { name: "জ্যামিতি" },
+          { name: "প্রতিসরণ" },
+          { name: "রশ্মিচিত্র" },
+          { name: "ক্যামেরা" },
+          { name: "চোখ" }
+        ]},
+        { name: "আলোর বিচ্ছুরণ" },
+        { name: "আলোর তরঙ্গ", children: [
+          { name: "কম্পাঙ্ক" },
+          { name: "তরঙ্গ দৈর্ঘ্য" },
+          { name: "বেগ" },
+          { name: "তরঙ্গ বর্ণালী" },
+          { name: "আলোর বিক্ষেপণ" }
+        ]}
+      ]},
+      { name: "তাপ", children: [
+        { name: "প্রসারণ", children: [
+          { name: "কঠিন", children: [
+            { name: "দৈর্ঘ্য প্রসারণ" },
+            { name: "ক্ষেত্র প্রসারণ" },
+            { name: "আয়তন প্রসারণ" }
+          ]},
+          { name: "তরল", children: [
+            { name: "আপাত প্রসারণ" },
+            { name: "প্রকৃত প্রসারণ" }
+          ]},
+          { name: "গ্যাস" }
+        ]},
+        { name: "পরিবহন", children: [
+          { name: "তাপীয় পরিবাহিতা" },
+          { name: "তাপীয় রোধ" }
+        ]}
+      ]},
+      { name: "তড়িৎ", children: [
+        { name: "তড়িৎ আধান" },
+        { name: "বিভব" },
+        { name: "তড়িৎচালক বল" },
+        { name: "তড়িৎ প্রবাহমাত্রা" },
+        { name: "রোধ" },
+        { name: "তাপীয় ফল" },
+        { name: "তড়িৎ ক্ষমতা" },
+        { name: "তড়িৎ চুম্বকত্ব" },
+        { name: "তড়িৎ চুম্বকীয় আবেশ" },
+        { name: "জেনারেটর" },
+        { name: "গৃহস্থালির বৈদ্যুতিক বণ্টনী" }
+      ]}
+    ]},
+    { name: "রসায়ন", cls: "che", children: [
+      { name: "পরমাণু", children: [
+        { name: "পরমাণুর নিউক্লিয়াস", children: [
+          { name: "তেজস্ক্রিয়তা", children: [
+            { name: "সংজ্ঞা" },
+            { name: "উদাহরণ" },
+            { name: "বৈশিষ্ট্য" },
+            { name: "তেজস্ক্রিয় রশ্মি", children: [
+              { name: "আলফা" },
+              { name: "বিটা" },
+              { name: "গামা" }
+            ]},
+            { name: "একক", children: [
+              { name: "বেকারেল" },
+              { name: "কুরি" },
+              { name: "রাদারফোর্ড" }
+            ]},
+            { name: "ব্যবহার" }
+          ]},
+          { name: "নিউক্লিয় শক্তি", children: [
+            { name: "ভর ত্রুটি" },
+            { name: "নিউক্লিয় বন্ধন শক্তি" },
+            { name: "নিউক্লিয় বিভাজন", children: [
+              { name: "নিউক্লিয় শৃঙ্খল বিক্রিয়া" },
+              { name: "পারমাণবিক বোমা" },
+              { name: "নিউক্লিয় চুল্লি" }
+            ]},
+            { name: "নিউক্লিয় সংযোজন" },
+            { name: "নিউক্লিয় সংযোজন ও বিভাজনের পার্থক্য" }
+          ]}
+        ]},
+        { name: "পর্যায় সারণি", children: [
+          { name: "ইতিহাস", children: [
+            { name: "ডোবেরাইনারের ত্রয়ী সূত্র" },
+            { name: "নিউল্যান্ডের অষ্টক সূত্র" },
+            { name: "লোথার মেয়ারের ধারণা" }
+          ]},
+          { name: "মেন্ডেলিফের পর্যায় সারণি", children: [
+            { name: "পর্যায় সূত্র" },
+            { name: "পর্যায় সারণি", children: [
+              { name: "পর্যায়" },
+              { name: "শ্রেণি" },
+              { name: "উপশ্রেণি" }
+            ]},
+            { name: "মিসফিট জোড়া" }
+          ]},
+          { name: "আধুনিক পর্যায় সারণি" },
+          { name: "ধর্মের পর্যায়গত প্রবণতা" }
+        ]}
+      ]},
+      { name: "বিক্রিয়া", children: [
+        { name: "আয়নীয় ও সমযোজী বন্ধন" },
+        { name: "তড়িৎ প্রবাহ ও রাসায়নিক বিক্রিয়া" },
+        { name: "রাসায়নিক গণনা" },
+        { name: "অজৈব রসায়ন" }
+      ]},
+      { name: "ধাতুবিদ্যা", children: [
+        { name: "সংকর ধাতু" },
+        { name: "খনিজ ও আকরিক" },
+        { name: "ধাতু নিষ্কাশন" },
+        { name: "ধাতুর ক্ষয়" }
+      ]},
+      { name: "জৈব রসায়ন", children: [
+        { name: "কার্বন" },
+        { name: "হাইড্রোকার্বন" },
+        { name: "কার্যকরী মূলক" },
+        { name: "সমাবয়বতা" },
+        { name: "সমগোত্রীয় শ্রেণি" },
+        { name: "IUPAC" },
+        { name: "পলিমার" },
+        { name: "বিশেষ যৌগ" }
+      ]}
+    ]}
+  ]
+};
+/* ========================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const branch = (n, depth) => {
+  const kids = n.children || [];
+  const label = `<span class="${depth === 0 ? "ch" : "tp"}">${esc(n.name)}</span>`;
+  return `<li>${label}${kids.length ? `<ul>${kids.map(k => branch(k, depth + 1)).join("")}</ul>` : ""}</li>`;
+};
+document.getElementById("root").textContent = DATA.name;
+const subs = document.getElementById("subjects");
+subs.style.setProperty("--n", Math.max(1, DATA.children.length));
+subs.innerHTML = DATA.children.map(s => {
+  const kids = s.children || [];
+  return `<div class="col ${esc(s.cls || "")}">
+    <div class="subj">${esc(s.name)}</div>
+    ${kids.length ? `<ul class="tree">${kids.map(k => branch(k, 0)).join("")}</ul>` : `<p class="empty">অধ্যায় শীঘ্রই যোগ হবে</p>`}
+  </div>`;
+}).join("");
+}
+</script>
+</body>
+</html>
