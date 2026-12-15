@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জীবন বিজ্ঞান — পড়ার গাছ</title>
+<meta name="claude:search" content="A printable Bengali study tree for Madhyamik life science (জীবন বিজ্ঞান), every chapter broken down to single revision facts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy revision chart for a Madhyamik (WBBSE Class X) student
+   IDEA: a printed syllabus tree pinned above a study desk
+   PICTURE: root, a trunk splitting into columns, numbered chapters, topics on elbow lines, and every last leaf a single fact to remember
+   COLOUR and TYPE: white paper, navy ink, one colour per column; Tiro Bangla for headings, Hind Siliguri for text
+   LAYOUT: A4 sheet, two columns that grow downward; click any branch to hide/show it for self-testing */
+@page{size:A4;margin:12mm}
+:root{color-scheme:light dark;--desk:light-dark(#e6e9ef,#191c23);
+  --paper:#fff;--ink:#1b2235;--mute:#5e677b;--line:#8b95a9;--root:#1b2235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);font:16px/1.4 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+
+/* toolbar (screen only) */
+.bar{max-width:210mm;margin:16px auto 10px;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:light-dark(#4b5466,#a3abbd);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{color:inherit;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid light-dark(#c5ccd8,#3a4150)}
+.nav a[aria-current]{background:light-dark(#1b2235,#e6e9ef);color:light-dark(#fff,#1b2235);border-color:transparent}
+.acts{display:flex;gap:6px}
+.acts button{font:inherit;font-size:13.5px;padding:4px 11px;border-radius:7px;border:1px solid light-dark(#c5ccd8,#3a4150);background:light-dark(#fff,#242833);color:light-dark(#1b2235,#e6e9ef);cursor:pointer}
+.acts .pdf{background:#1f5fbf;color:#fff;border-color:transparent;font-weight:600}
+.bar .nav+.nav{flex-basis:100%}
+.hint{max-width:210mm;margin:0 auto 10px;padding:0 12px;color:light-dark(#4b5466,#a3abbd);font-size:13.5px}
+
+.sheet{width:min(210mm,100% - 24px);margin:0 auto 32px;background:var(--paper);color:var(--ink);
+  padding:clamp(18px,4vw,14mm) clamp(12px,3.5vw,12mm);border-radius:4px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+
+/* header + root */
+.top{text-align:center}
+.kicker{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.root{display:inline-block;background:var(--root);color:#fff;font:400 clamp(26px,5vw,34px)/1.15 "Tiro Bangla",serif;padding:10px 34px;border-radius:14px}
+.trunk{width:2px;height:20px;background:var(--line);margin:0 auto}
+
+/* columns */
+.subjects{--n:2;--gap:8mm;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--gap);position:relative;padding-top:20px}
+.subjects::before{content:"";position:absolute;top:0;height:2px;background:var(--line);
+  left:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)))}
+.col{position:relative}
+.col::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line);transform:translateX(-1px)}
+.phy{--c:#1f5fbf;--cbg:#eaf1fd}
+.che{--c:#cf5c0c;--cbg:#fdf0e6}
+.grn{--c:#1d8a5a;--cbg:#e7f6ee}
+.tea{--c:#0f7c86;--cbg:#e4f5f6}
+.pur{--c:#6a3fb5;--cbg:#f1ebfb}
+.red{--c:#b0353a;--cbg:#fbeced}
+.brn{--c:#8a5a14;--cbg:#f8f0e2}
+.subj{display:block;text-align:center;background:var(--c);color:#fff;font:400 20px/1.25 "Tiro Bangla",serif;padding:8px 12px;border-radius:10px}
+.grp{margin:16px 0 0 4px;padding:0 0 3px 6px;font-weight:700;font-size:15px;color:var(--c);border-bottom:1.5px dashed color-mix(in srgb,var(--c) 50%,#fff)}
+
+/* indented tree with elbow lines */
+.tree,.tree ul{list-style:none;margin:0;padding:0 0 0 20px}
+.tree{padding-left:18px;margin-left:14px}
+.tree li{position:relative;padding:5px 0 0}
+.tree li::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:2px solid var(--c)}
+.tree li:last-child::before{bottom:auto;height:var(--mid)}
+.tree li::after{content:"";position:absolute;left:-14px;top:var(--mid);width:11px;border-top:2px solid var(--c)}
+.tree>li{--mid:22px}
+.tree>li:first-child{padding-top:12px;--mid:29px}
+.tree ul li{--mid:17px}
+.tree ul li::before,.tree ul li::after{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.tree ul ul li{--mid:14px}
+.tree li:not(:has(>ul)){break-inside:avoid}
+
+.ch{display:inline-block;max-width:100%;background:var(--cbg);border:1.5px solid var(--c);border-radius:8px;padding:4px 11px;font-weight:600;font-size:16px;line-height:22px}
+.ch .no{color:var(--c);font-weight:700}
+.tp{display:inline-block;max-width:100%;border:1px solid #d5dae4;border-radius:6px;padding:2px 8px;font-size:14.5px;line-height:20px;background:#fff;font-weight:600}
+.tree ul ul .tp{border:0;padding:1px 3px;font-size:13.5px;line-height:18px;font-weight:500}
+.tp .k{font-weight:600}
+.tp .v{font-weight:400;color:var(--mute)}
+.tree ul ul .tp:not(:has(.k)){color:#2d3548}
+.tg{cursor:pointer;user-select:none}
+.tg::after{content:" ▾";color:var(--c);font-size:.75em;font-weight:700}
+li.shut>.tg::after{content:" ▸ …"}
+li.shut>ul{display:none}
+.tree li:target>.ch{outline:3px solid var(--c);outline-offset:2px}
+.tree>li{scroll-margin-top:16px}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 0 16px}
+
+.foot{margin-top:9mm;padding-top:6px;border-top:1px dashed #cfd5df;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+
+@media(max-width:640px){
+  .subjects{grid-template-columns:minmax(0,1fr);gap:22px}
+  .subjects::before,.col::before{display:none}
+}
+@media print{
+  body{background:#fff}
+  .bar,.hint{display:none}
+  .sheet{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  .subjects{--gap:6mm;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:0 var(--gap)}
+  .subjects::before,.col::before{display:block!important}
+  .tg::after{content:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <nav class="nav" aria-label="বিষয়">
+    <a href="index.html">⌂ হোম</a>
+    <a href="bangla-tree.html">বাংলা</a>
+    <a href="english-tree.html">English</a>
+    <a href="ganit-tree.html">গণিত</a>
+    <a href="bhouto-bigyan-tree.html">ভৌত বিজ্ঞান</a>
+    <a href="jibon-bigyan-tree.html">জীবন বিজ্ঞান</a>
+    <a href="itihas-tree.html">ইতিহাস</a>
+    <a href="bhugol-tree.html">ভূগোল</a>
+  </nav>
+  <nav class="nav" aria-label="অংশ">
+    <a href="jibon-bigyan-tree.html">পড়ার গাছ</a>
+    <a href="jibon-bigyan-short.html">সংক্ষিপ্ত প্রশ্নোত্তর</a>
+    <a href="jibon-bigyan-saq.html">২–৩ নম্বরের প্রশ্ন</a>
+    <a href="jibon-bigyan-broad.html">রচনাধর্মী প্রশ্ন</a>
+  </nav>
+  <div class="acts">
+    <button type="button" id="openAll">সব খোলো</button>
+    <button type="button" id="closeAll">শুধু অধ্যায়</button>
+    <button type="button" class="pdf" onclick="print()">⤓ PDF সেভ করো</button>
+  </div>
+</div>
+<p class="hint">রিভিশনের নিয়ম: যেকোনো শাখায় ক্লিক করলে তার ভেতরের পয়েন্ট লুকোবে — আগে নিজে মনে করো, তারপর আবার ক্লিক করে মিলিয়ে নাও। শেষ পাতাগুলো (leaf) এক-একটি মনে রাখার মতো তথ্য।</p>
+<main class="sheet">
+  <header class="top">
+    <p class="kicker">মাধ্যমিক (WBBSE) · দশম শ্রেণি</p>
+    <div class="root" id="root"></div>
+    <div class="trunk"></div>
+  </header>
+  <section class="subjects" id="subjects"></section>
+  <footer class="foot"><span>নাম: ______________________</span><span>তারিখ: ____________</span></footer>
+</main>
+<script>
+{
+/* ===== এখানে বিষয়বস্তু লেখা হবে (content goes here) =====
+   প্রতিটি কলামে children (অথবা groups → children)-এর ভেতরে অধ্যায়, অধ্যায়ের children-এ টপিক।
+   no: পাঠ্যবইয়ের অধ্যায় নম্বর (না দিলে নিজে থেকে ১, ২, ৩…)।
+   শেষ পাতায় "বিষয় — তথ্য" লিখলে বিষয়টি গাঢ় আর তথ্যটি হালকা রঙে দেখাবে। */
+const DATA = {
+  name: "জীবন বিজ্ঞান",
+  children: [
+    { name: "নিয়ন্ত্রণ, সমন্বয় ও জনন", cls: "grn", children: [
+      { no: 1, name: "জীবজগতে নিয়ন্ত্রণ ও সমন্বয়", children: [
+        { name: "উদ্ভিদের সাড়াপ্রদান (চলন)", children: [
+          { name: "ট্যাকটিক চলন — উদ্দীপকের প্রভাবে সমগ্র জীবের স্থান পরিবর্তন", children: [
+            { name: "ফটোট্যাকটিক — আলোর প্রভাবে (ক্ল্যামাইডোমোনাস)" },
+            { name: "কেমোট্যাকটিক — রাসায়নিকের প্রভাবে (মস ও ফার্নের শুক্রাণু)" },
+            { name: "থার্মোট্যাকটিক — উষ্ণতার প্রভাবে" }
+          ]},
+          { name: "ট্রপিক চলন — উদ্দীপকের দিক অনুযায়ী অঙ্গের বক্রচলন", children: [
+            { name: "ফটোট্রপিজম — কাণ্ড আলোর দিকে (+), মূল বিপরীতে (−)" },
+            { name: "জিওট্রপিজম — মূল অভিকর্ষের দিকে (+), কাণ্ড বিপরীতে (−)" },
+            { name: "হাইড্রোট্রপিজম — মূল জলের দিকে" },
+            { name: "কেমোট্রপিজম — পরাগনালি ডিম্বকের দিকে" },
+            { name: "থিগমোট্রপিজম — আকর্ষ অবলম্বন জড়িয়ে ধরে" }
+          ]},
+          { name: "ন্যাস্টিক চলন — উদ্দীপকের তীব্রতা অনুযায়ী, দিক নয়", children: [
+            { name: "ফটোন্যাস্টি — আলোর তীব্রতায় ফুল ফোটা (সূর্যমুখী দিনে, সন্ধ্যামালতী সন্ধ্যায়)" },
+            { name: "থার্মোন্যাস্টি — উষ্ণতায় ফুল ফোটা (টিউলিপ)" },
+            { name: "সিসমোন্যাস্টি — স্পর্শে লজ্জাবতীর পাতা নুয়ে পড়া (রসস্ফীতির পরিবর্তন)" },
+            { name: "কেমোন্যাস্টি — সূর্যশিশিরের কর্ষিকা পতঙ্গের দিকে বেঁকে যায়" }
+          ]},
+          { name: "প্রকরণ চলন — উদ্দীপক ছাড়াই স্বতঃস্ফূর্ত (বনচাঁড়ালের পার্শ্বপত্রক)" }
+        ]},
+        { name: "ফাইটোহরমোন", children: [
+          { name: "বৈশিষ্ট্য — অল্প মাত্রায় কার্যকর ; উৎপত্তিস্থল থেকে অন্যত্র গিয়ে কাজ করে" },
+          { name: "অক্সিন", children: [
+            { name: "উৎস — কাণ্ড ও মূলের অগ্রভাগের ভাজক কলা ; প্রাকৃতিক অক্সিন IAA" },
+            { name: "অগ্রস্থ প্রকটতা — অগ্রমুকুল পার্শ্বমুকুলের বৃদ্ধি দমিয়ে রাখে" },
+            { name: "কোশ — বিভাজন ও দৈর্ঘ্য বৃদ্ধি" },
+            { name: "মূল সৃষ্টি — শাখাকলমে মূল গজাতে" },
+            { name: "পার্থেনোকার্পি — নিষেক ছাড়াই ফল (বীজহীন ফল)" },
+            { name: "অন্যান্য — অকালে ফল ও পাতা ঝরা রোধ ; আলোকবৃত্তি ও অভিকর্ষবৃত্তি নিয়ন্ত্রণ" }
+          ]},
+          { name: "জিব্বেরেলিন", children: [
+            { name: "উৎস — বীজ, পাতা, মূল ; প্রথম পাওয়া যায় Gibberella fujikuroi ছত্রাক থেকে" },
+            { name: "পর্বমধ্যের দৈর্ঘ্য বৃদ্ধি — খর্ব উদ্ভিদকে লম্বা করে" },
+            { name: "সুপ্তাবস্থা ভঙ্গ — বীজ ও মুকুলের অঙ্কুরোদ্গম" },
+            { name: "বোল্টিং — ফুল ফোটার আগে কাণ্ডের হঠাৎ দৈর্ঘ্য বৃদ্ধি" },
+            { name: "পার্থেনোকার্পি — বীজহীন ফল" }
+          ]},
+          { name: "সাইটোকাইনিন", children: [
+            { name: "উৎস — মূলের অগ্রভাগ, ভ্রূণ, ডাবের জল" },
+            { name: "সাইটোকাইনেসিস — কোশ বিভাজনে সাহায্য" },
+            { name: "বার্ধক্য বিলম্ব — পাতার হলুদ হওয়া দেরি করায়" },
+            { name: "অগ্রস্থ প্রকটতা নাশ — পার্শ্বমুকুলের বৃদ্ধি ঘটায়" }
+          ]},
+          { name: "অন্যান্য হরমোন — ইথিলিন (গ্যাসীয়, ফল পাকায়) ; অ্যাবসাইসিক অ্যাসিড (বৃদ্ধি রোধক, সুপ্তাবস্থা)" },
+          { name: "কৃত্রিম হরমোন — 2,4-D (আগাছানাশক), NAA, IBA" }
+        ]},
+        { name: "স্নায়ুতন্ত্র", children: [
+          { name: "নিউরোন", children: [
+            { name: "গঠন — কোশদেহ (সাইটন), ডেনড্রন, অ্যাক্সন" },
+            { name: "নিসল দানা — কোশদেহে থাকে" },
+            { name: "মায়েলিন আবরণ — অ্যাক্সন ঢেকে রাখে ; ফাঁকগুলি র‍্যানভিয়ারের পর্বসন্ধি" },
+            { name: "সংজ্ঞাবহ নিউরোন — গ্রাহক থেকে কেন্দ্রে বার্তা আনে" },
+            { name: "আজ্ঞাবহ নিউরোন — কেন্দ্র থেকে কারকে বার্তা পাঠায়" },
+            { name: "সংযোজক নিউরোন — সংজ্ঞাবহ ও আজ্ঞাবহ নিউরোনকে যুক্ত করে" }
+          ]},
+          { name: "নিউরোগ্লিয়া — নিউরোনকে ধারণ, রক্ষা ও পুষ্টি দেয়" },
+          { name: "সাইন্যাপস — দুটি নিউরোনের সংযোগস্থল ; বার্তা যায় একমুখে" },
+          { name: "নিউরোট্রান্সমিটার — সাইন্যাপসে বার্তা বহন করে (অ্যাসিটাইলকোলিন)" },
+          { name: "স্নায়ু — সংজ্ঞাবহ, আজ্ঞাবহ ও মিশ্র স্নায়ু" },
+          { name: "কেন্দ্রীয় স্নায়ুতন্ত্র — মস্তিষ্ক ও সুষুম্নাকাণ্ড" },
+          { name: "প্রান্তীয় স্নায়ুতন্ত্র — করোটি স্নায়ু 12 জোড়া, সুষুম্না স্নায়ু 31 জোড়া" },
+          { name: "স্বয়ংক্রিয় স্নায়ুতন্ত্র — সমবেদী ও পরাসমবেদী ; অনৈচ্ছিক অঙ্গ নিয়ন্ত্রণ" },
+          { name: "মস্তিষ্ক", children: [
+            { name: "আবরণ — মেনিনজেস: ডুরাম্যাটার, অ্যারাকনয়েড, পায়াম্যাটার" },
+            { name: "CSF — মস্তিষ্ককে আঘাত থেকে রক্ষা করে" },
+            { name: "গুরুমস্তিষ্ক — বৃহত্তম ; বুদ্ধি, স্মৃতি, চিন্তা ও ঐচ্ছিক কাজ" },
+            { name: "লঘুমস্তিষ্ক — দেহের ভারসাম্য ও পেশির সমন্বয়" },
+            { name: "হাইপোথ্যালামাস — দেহতাপ, ক্ষুধা, তৃষ্ণা নিয়ন্ত্রণ" },
+            { name: "পনস — শ্বাসক্রিয়া নিয়ন্ত্রণে সাহায্য" },
+            { name: "সুষুম্নাশীর্ষক — হৃৎস্পন্দন, শ্বাস, রক্তচাপ, হাঁচি-কাশি-বমি নিয়ন্ত্রণ" }
+          ]},
+          { name: "সুষুম্নাকাণ্ড — প্রতিবর্ত ক্রিয়ার কেন্দ্র ; মস্তিষ্ক ও দেহের মধ্যে বার্তার পথ" },
+          { name: "প্রতিবর্ত ক্রিয়া", children: [
+            { name: "সংজ্ঞা — উদ্দীপকের প্রভাবে স্বতঃস্ফূর্ত, অনৈচ্ছিক, দ্রুত সাড়া" },
+            { name: "প্রতিবর্ত চাপ — গ্রাহক → সংজ্ঞাবহ নিউরোন → স্নায়ুকেন্দ্র → আজ্ঞাবহ নিউরোন → কারক" },
+            { name: "সহজাত প্রতিবর্ত — জন্মগত (হাঁচি, কাশি, চোখের পাতা পড়া)" },
+            { name: "অর্জিত প্রতিবর্ত — অভ্যাসে তৈরি (সাইকেল চালানো, খাবার দেখে লালাক্ষরণ — প্যাভলভ)" }
+          ]}
+        ]},
+        { name: "জ্ঞানেন্দ্রিয় — চোখ", children: [
+          { name: "শ্বেতমণ্ডল (স্ক্লেরা) — বাইরের স্তর ; সামনে স্বচ্ছ কর্নিয়া" },
+          { name: "কৃষ্ণমণ্ডল (কোরয়েড) — মাঝের স্তর ; সামনে আইরিস ও তারারন্ধ্র" },
+          { name: "অক্ষিপট (রেটিনা) — ভিতরের আলোকসংবেদী স্তর" },
+          { name: "রড কোশ — ক্ষীণ আলোয় দর্শন ; রঞ্জক রোডপসিন" },
+          { name: "কোন কোশ — উজ্জ্বল আলো ও বর্ণ দর্শন ; রঞ্জক আয়োডপসিন" },
+          { name: "পীতবিন্দু — শুধু কোন কোশ ; সবচেয়ে স্পষ্ট দর্শন" },
+          { name: "অন্ধবিন্দু — রড-কোন নেই ; দর্শন হয় না" },
+          { name: "লেন্স — উভোত্তল ; সিলিয়ারি পেশি দিয়ে আটকানো" },
+          { name: "অ্যাকুয়াস ও ভিট্রিয়াস হিউমার — লেন্সের সামনে ও পিছনের তরল" },
+          { name: "উপযোজন — সিলিয়ারি পেশি লেন্সের বক্রতা বদলে কাছে-দূরে দেখায়" },
+          { name: "দ্বিনেত্র দৃষ্টি — দুই চোখে ত্রিমাত্রিক দৃষ্টি ও দূরত্বের ধারণা" },
+          { name: "মায়োপিয়া — দূরের বস্তু ঝাপসা ; অবতল লেন্স" },
+          { name: "হাইপারমেট্রোপিয়া — কাছের বস্তু ঝাপসা ; উত্তল লেন্স" },
+          { name: "প্রেসবায়োপিয়া — বয়সজনিত ; বাইফোকাল লেন্স" },
+          { name: "ছানি — লেন্স অস্বচ্ছ হয়ে যায়" },
+          { name: "অ্যাস্টিগম্যাটিজম — কর্নিয়ার অসম বক্রতা ; সিলিন্ড্রিক্যাল লেন্স" }
+        ]},
+        { name: "চলন ও গমন", children: [
+          { name: "চলন বনাম গমন — চলন: অঙ্গ সঞ্চালন ; গমন: সমগ্র দেহের স্থান পরিবর্তন" },
+          { name: "অ্যামিবা — ক্ষণপদ (সিউডোপোডিয়া)" },
+          { name: "প্যারামেসিয়াম — সিলিয়া" },
+          { name: "ইউগ্লিনা — ফ্ল্যাজেলা" },
+          { name: "মাছ — পাখনা ও মায়োটোম পেশি ; পুচ্ছ পাখনা দিক বদলায়, পটকা ভাসতে সাহায্য করে" },
+          { name: "পায়রা — ডানা ; পেকটোরালিস মেজর ডানা নামায়, পেকটোরালিস মাইনর ডানা ওঠায়" },
+          { name: "মানুষ — দ্বিপদ গমন" },
+          { name: "বল ও সকেট সন্ধি — কাঁধ, শ্রোণি" },
+          { name: "কবজা সন্ধি — কনুই, হাঁটু" },
+          { name: "পিভট সন্ধি — অ্যাটলাস ও অ্যাক্সিস কশেরুকা" },
+          { name: "সরণশীল সন্ধি — কবজি, গোড়ালি" },
+          { name: "পেশি — ফ্লেক্সর ভাঁজ করে (বাইসেপস), এক্সটেনসর সোজা করে (ট্রাইসেপস)" },
+          { name: "টেন্ডন ও লিগামেন্ট — টেন্ডন: পেশি-অস্থি যুক্ত করে ; লিগামেন্ট: অস্থি-অস্থি" }
+        ]},
+        { name: "প্রাণী হরমোন", children: [
+          { name: "বৈশিষ্ট্য — নালিহীন গ্রন্থি থেকে রক্তে ক্ষরিত হয়ে দূরের লক্ষ্য অঙ্গে কাজ করে" },
+          { name: "পিটুইটারি (প্রভু গ্রন্থি)", children: [
+            { name: "STH (GH) — দেহের বৃদ্ধি ; অভাবে বামনত্ব, আধিক্যে অতিকায়ত্ব" },
+            { name: "TSH — থাইরয়েডকে উদ্দীপিত করে" },
+            { name: "ACTH — অ্যাড্রিনাল কর্টেক্সকে উদ্দীপিত করে" },
+            { name: "GTH (FSH, LH) — জননগ্রন্থিকে উদ্দীপিত করে" },
+            { name: "প্রোল্যাকটিন — দুগ্ধক্ষরণ" },
+            { name: "ADH (ভ্যাসোপ্রেসিন) — বৃক্কে জলের পুনঃশোষণ ; অভাবে ডায়াবেটিস ইনসিপিডাস" },
+            { name: "অক্সিটোসিন — প্রসবে জরায়ুর সংকোচন" }
+          ]},
+          { name: "থাইরয়েড", children: [
+            { name: "থাইরক্সিন — BMR বাড়ায় ; আয়োডিন লাগে" },
+            { name: "অভাবে — শিশুদের ক্রেটিনিজম, বড়দের মিক্সিডিমা, আয়োডিন অভাবে গলগণ্ড" },
+            { name: "আধিক্যে — এক্সঅপথ্যালমিক গয়টার (চোখ ঠেলে বেরোয়)" }
+          ]},
+          { name: "অগ্ন্যাশয় (আইলেটস অফ ল্যাঙ্গারহ্যানস)", children: [
+            { name: "ইনসুলিন — β কোশ ; রক্তে গ্লুকোজ কমায় ; অভাবে ডায়াবেটিস মেলিটাস" },
+            { name: "গ্লুকাগন — α কোশ ; রক্তে গ্লুকোজ বাড়ায়" }
+          ]},
+          { name: "অ্যাড্রিনাল", children: [
+            { name: "অ্যাড্রিনালিন — মেডালা থেকে ; জরুরি অবস্থার হরমোন ; হৃৎস্পন্দন, রক্তচাপ, শর্করা বাড়ায়" },
+            { name: "কর্টেক্সের হরমোন — অ্যালডোস্টেরন (জল-লবণ সাম্য), কর্টিসল" }
+          ]},
+          { name: "শুক্রাশয় — টেস্টোস্টেরন ; পুরুষের গৌণ যৌন বৈশিষ্ট্য" },
+          { name: "ডিম্বাশয় — ইস্ট্রোজেন (স্ত্রী গৌণ যৌন বৈশিষ্ট্য), প্রোজেস্টেরন (গর্ভধারণ রক্ষা)" },
+          { name: "ঋণাত্মক ফিডব্যাক — থাইরক্সিন বেশি হলে TSH ক্ষরণ কমে" }
+        ]}
+      ]},
+      { no: 2, name: "জীবনের প্রবহমানতা", children: [
+        { name: "কোশ বিভাজন", children: [
+          { name: "ক্রোমোজোম", children: [
+            { name: "গঠন — দুটি ক্রোমাটিড সেন্ট্রোমিয়ারে যুক্ত ; প্রান্তে টেলোমিয়ার" },
+            { name: "উপাদান — DNA ও হিস্টোন প্রোটিন" },
+            { name: "মানুষে — 46টি (23 জোড়া) = 22 জোড়া অটোজোম + 1 জোড়া সেক্স ক্রোমোজোম" }
+          ]},
+          { name: "কোশচক্র — ইন্টারফেজ (G₁ → S → G₂) ও M দশা ; S দশায় DNA প্রতিলিপি" },
+          { name: "অ্যামাইটোসিস — প্রত্যক্ষ বিভাজন, তন্তু তৈরি হয় না (ব্যাকটেরিয়া)" },
+          { name: "মাইটোসিস", children: [
+            { name: "কোথায় — দেহকোশে" },
+            { name: "প্রোফেজ — ক্রোমোজোম ঘনীভূত হয় ; নিউক্লিয় পর্দা ও নিউক্লিওলাস লুপ্ত" },
+            { name: "মেটাফেজ — ক্রোমোজোম বিষুবীয় অঞ্চলে সাজে ; সবচেয়ে স্পষ্ট দেখা যায়" },
+            { name: "অ্যানাফেজ — সেন্ট্রোমিয়ার ভাগ হয়, অপত্য ক্রোমোজোম দুই মেরুতে যায়" },
+            { name: "টেলোফেজ — নিউক্লিয় পর্দা আবার তৈরি হয়" },
+            { name: "সাইটোকাইনেসিস — প্রাণীকোশে খাঁজ সৃষ্টি, উদ্ভিদকোশে কোশপাত গঠন" },
+            { name: "ফল — 2টি অপত্য কোশ ; ক্রোমোজোম সংখ্যা অপরিবর্তিত (2n → 2n)" },
+            { name: "তাৎপর্য — বৃদ্ধি, ক্ষতপূরণ, অযৌন জনন, ক্রোমোজোম সংখ্যা ধ্রুবক রাখা" }
+          ]},
+          { name: "মিয়োসিস", children: [
+            { name: "কোথায় — জনন মাতৃকোশে" },
+            { name: "ফল — 4টি অপত্য কোশ ; ক্রোমোজোম সংখ্যা অর্ধেক (2n → n)" },
+            { name: "ক্রসিং ওভার — প্রোফেজ-I-এ ; জিনের বিনিময়ে প্রকরণ সৃষ্টি" },
+            { name: "তাৎপর্য — প্রজন্মে প্রজন্মে ক্রোমোজোম সংখ্যা ধ্রুবক ; প্রকরণ" }
+          ]},
+          { name: "অনিয়ন্ত্রিত বিভাজন — টিউমার ও ক্যানসার" }
+        ]},
+        { name: "জনন", children: [
+          { name: "অযৌন জনন", children: [
+            { name: "দ্বিবিভাজন — অ্যামিবা, ব্যাকটেরিয়া" },
+            { name: "মুকুলোদ্গম — ইস্ট, হাইড্রা" },
+            { name: "খণ্ডীভবন — স্পাইরোগাইরা" },
+            { name: "রেণু উৎপাদন — মিউকর" },
+            { name: "পুনরুৎপাদন — প্ল্যানেরিয়া" }
+          ]},
+          { name: "অঙ্গজ জনন (প্রাকৃতিক)", children: [
+            { name: "মূল — মিষ্টি আলু, ডালিয়া" },
+            { name: "কাণ্ড — আলু (স্ফীতকন্দ), আদা (গ্রন্থিকন্দ), পেঁয়াজ (কন্দ), ওল (গুঁড়িকন্দ)" },
+            { name: "পাতা — পাথরকুচি" }
+          ]},
+          { name: "অঙ্গজ জনন (কৃত্রিম)", children: [
+            { name: "শাখাকলম — গোলাপ, জবা" },
+            { name: "দাবাকলম — জুঁই" },
+            { name: "জোড়কলম — আম" },
+            { name: "গুটিকলম — লিচু, পেয়ারা" },
+            { name: "কলা কর্ষণ (টিস্যু কালচার) — অল্প কলা থেকে বহু চারা" }
+          ]},
+          { name: "যৌন জনন — পুং ও স্ত্রী গ্যামেটের মিলন (নিষেক) → জাইগোট" },
+          { name: "সপুষ্পক উদ্ভিদের যৌন জনন", children: [
+            { name: "ফুলের অংশ — বৃতি, দলমণ্ডল, পুংস্তবক, স্ত্রীস্তবক" },
+            { name: "পুংকেশর — পরাগধানী ও দণ্ড" },
+            { name: "গর্ভকেশর — গর্ভমুণ্ড, গর্ভদণ্ড, গর্ভাশয়" },
+            { name: "স্বপরাগযোগ — একই ফুলে বা একই গাছের ফুলে" },
+            { name: "ইতর পরাগযোগ — একই প্রজাতির ভিন্ন গাছের ফুলে" },
+            { name: "বাহক — পতঙ্গ (এন্টেমোফিলি), বায়ু (অ্যানিমোফিলি), জল (হাইড্রোফিলি), প্রাণী (জুফিলি)" },
+            { name: "পতঙ্গপরাগী ফুল — রঙিন, সুগন্ধি, মধু থাকে" },
+            { name: "বায়ুপরাগী ফুল — ছোট, প্রচুর হালকা পরাগ, পালকের মতো গর্ভমুণ্ড" },
+            { name: "দ্বিনিষেক — 1টি পুংগ্যামেট + ডিম্বাণু → ভ্রূণ (2n) ; অন্যটি + সেকেন্ডারি নিউক্লিয়াস → সস্য (3n)" },
+            { name: "নিষেকের পর — ডিম্বক → বীজ ; গর্ভাশয় → ফল ; ডিম্বকত্বক → বীজত্বক" }
+          ]}
+        ]},
+        { name: "মানুষের বৃদ্ধি ও বিকাশ", children: [
+          { name: "বৃদ্ধি — শুষ্ক ভরের স্থায়ী ও অপরিবর্তনীয় বৃদ্ধি" },
+          { name: "বিকাশ — গঠনগত ও কার্যগত পরিণতি" },
+          { name: "দশা — ভ্রূণ → নবজাতক → শৈশব → বয়ঃসন্ধি → প্রাপ্তবয়স্ক → বার্ধক্য" },
+          { name: "বয়ঃসন্ধি (ছেলে) — গলার স্বর ভারী, দাড়ি-গোঁফ, পেশি বৃদ্ধি (টেস্টোস্টেরন)" },
+          { name: "বয়ঃসন্ধি (মেয়ে) — স্তনগ্রন্থি বৃদ্ধি, ঋতুচক্র শুরু (ইস্ট্রোজেন)" },
+          { name: "ঋতুচক্র — ~28 দিন ; ঋতুস্রাব দশা → বৃদ্ধি দশা → ডিম্বস্ফোটন (~14তম দিন) → ক্ষরণ দশা" }
+        ]}
+      ]}
+    ]},
+    { name: "বংশগতি, অভিব্যক্তি ও পরিবেশ", cls: "tea", children: [
+      { no: 3, name: "বংশগতি ও কয়েকটি সাধারণ জিনগত রোগ", children: [
+        { name: "কিছু শব্দ", children: [
+          { name: "বংশগতি — পিতামাতা থেকে অপত্যে বৈশিষ্ট্যের সঞ্চারণ" },
+          { name: "জিন — বংশগতির একক ; DNA-র অংশ" },
+          { name: "অ্যালিল — একই বৈশিষ্ট্যের বিপরীত দুই রূপের জিন (T ও t)" },
+          { name: "প্রকট ও প্রচ্ছন্ন — প্রকট F₁-এ প্রকাশ পায় (T), প্রচ্ছন্ন চাপা থাকে (t)" },
+          { name: "হোমোজাইগাস — একই অ্যালিল জোড়া (TT, tt) ; বিশুদ্ধ" },
+          { name: "হেটেরোজাইগাস — ভিন্ন অ্যালিল জোড়া (Tt) ; সংকর" },
+          { name: "জিনোটাইপ ও ফিনোটাইপ — জিনগত গঠন (Tt) বনাম বাইরের প্রকাশ (লম্বা)" }
+        ]},
+        { name: "মেন্ডেল", children: [
+          { name: "পরিচয় — গ্রেগর জোহান মেন্ডেল, বংশগতির জনক" },
+          { name: "মটর গাছ বাছার কারণ — স্বপরাগযোগী, অল্পদিনে ফল, স্পষ্ট বিপরীত বৈশিষ্ট্য, উভলিঙ্গ ফুল" },
+          { name: "7 জোড়া বৈশিষ্ট্য — কাণ্ডের দৈর্ঘ্য, ফুলের অবস্থান, ফুলের বর্ণ, বীজের আকার, বীজের বর্ণ, ফলের আকার, ফলের বর্ণ" }
+        ]},
+        { name: "একসংকর জনন", children: [
+          { name: "ক্রস — লম্বা (TT) × বেঁটে (tt)" },
+          { name: "F₁ — সব লম্বা (Tt)" },
+          { name: "F₂ ফিনোটাইপ অনুপাত — 3 : 1" },
+          { name: "F₂ জিনোটাইপ অনুপাত — 1 : 2 : 1 (TT : Tt : tt)" }
+        ]},
+        { name: "দ্বিসংকর জনন", children: [
+          { name: "ক্রস — গোল-হলুদ (RRYY) × কুঞ্চিত-সবুজ (rryy)" },
+          { name: "F₁ — সব গোল-হলুদ (RrYy)" },
+          { name: "F₂ ফিনোটাইপ অনুপাত — 9 : 3 : 3 : 1" },
+          { name: "নতুন সমন্বয় — গোল-সবুজ ও কুঞ্চিত-হলুদ" }
+        ]},
+        { name: "মেন্ডেলের সূত্র", children: [
+          { name: "১ম সূত্র (পৃথকীভবন সূত্র) — গ্যামেট গঠনের সময় অ্যালিল জোড়া আলাদা হয়ে যায়" },
+          { name: "২য় সূত্র (স্বাধীন বিন্যাস সূত্র) — ভিন্ন বৈশিষ্ট্যের জিনগুলি স্বাধীনভাবে বিন্যস্ত হয়" }
+        ]},
+        { name: "টেস্ট ক্রস — F₁ × প্রচ্ছন্ন জনিতৃ ; একসংকরে 1 : 1, দ্বিসংকরে 1 : 1 : 1 : 1" },
+        { name: "অসম্পূর্ণ প্রকটতা — সন্ধ্যামালতী: লাল × সাদা → F₁ গোলাপি ; F₂ 1 : 2 : 1" },
+        { name: "লিঙ্গ নির্ধারণ", children: [
+          { name: "মহিলা — XX (একরকম ডিম্বাণু: X)" },
+          { name: "পুরুষ — XY (দুরকম শুক্রাণু: X ও Y)" },
+          { name: "সন্তানের লিঙ্গ — পিতার শুক্রাণু ঠিক করে ; ছেলে ও মেয়ের সম্ভাবনা 1 : 1" }
+        ]},
+        { name: "জিনগত রোগ", children: [
+          { name: "থ্যালাসেমিয়া", children: [
+            { name: "কারণ — অটোজোমাল প্রচ্ছন্ন জিন ; হিমোগ্লোবিনের গ্লোবিন শৃঙ্খল ত্রুটিপূর্ণ" },
+            { name: "প্রকার — α ও β থ্যালাসেমিয়া" },
+            { name: "লক্ষণ — তীব্র রক্তাল্পতা ; নিয়মিত রক্ত দিতে হয়" },
+            { name: "প্রতিরোধ — বিয়ের আগে রক্ত পরীক্ষা (দুই বাহকের বিয়ে এড়ানো)" }
+          ]},
+          { name: "হিমোফিলিয়া", children: [
+            { name: "কারণ — X-লিঙ্কড প্রচ্ছন্ন জিন" },
+            { name: "লক্ষণ — রক্ত তঞ্চিত হয় না" },
+            { name: "কারা আক্রান্ত — পুরুষ বেশি ; মহিলা সাধারণত বাহক" },
+            { name: "রাজকীয় রোগ — রানি ভিক্টোরিয়ার বংশে ছড়িয়েছিল" }
+          ]},
+          { name: "বর্ণান্ধতা", children: [
+            { name: "কারণ — X-লিঙ্কড প্রচ্ছন্ন জিন" },
+            { name: "লক্ষণ — প্রধানত লাল ও সবুজ বর্ণ চিনতে না পারা" },
+            { name: "পরীক্ষা — ইশিহারা চার্ট" }
+          ]},
+          { name: "জিনগত পরামর্শদান — বিয়ের আগে বংশগত রোগের ঝুঁকি জানানো" }
+        ]}
+      ]},
+      { no: 4, name: "অভিব্যক্তি ও অভিযোজন", children: [
+        { name: "জীবনের উৎপত্তি", children: [
+          { name: "ওপারিন-হ্যালডেন মতবাদ — রাসায়নিক বিবর্তনে জীবনের উৎপত্তি" },
+          { name: "আদিম বায়ুমণ্ডল — বিজারক ; CH₄, NH₃, H₂, জলীয় বাষ্প ; মুক্ত O₂ ছিল না" },
+          { name: "ধাপ — সরল অণু → জৈব অণু → কোয়াসারভেট → প্রথম কোশ (প্রোক্যারিওট)" },
+          { name: "মিলার-ইউরের পরীক্ষা (1953) — আদিম গ্যাসে তড়িৎ মোক্ষণে অ্যামাইনো অ্যাসিড তৈরি" }
+        ]},
+        { name: "ল্যামার্কবাদ", children: [
+          { name: "গ্রন্থ — ফিলোজফিক জুলজিক (1809)" },
+          { name: "মূল কথা — অঙ্গের ব্যবহার ও অব্যবহার ; অর্জিত বৈশিষ্ট্যের বংশানুসরণ" },
+          { name: "উদাহরণ — জিরাফের লম্বা গলা (উঁচু ডালের পাতা খেতে গলা টানা)" },
+          { name: "বিরোধিতা — ভাইজম্যান বহু প্রজন্ম ইঁদুরের লেজ কেটেও লেজকাটা ইঁদুর পাননি" }
+        ]},
+        { name: "ডারউইনবাদ", children: [
+          { name: "গ্রন্থ — অরিজিন অফ স্পিসিস (1859)" },
+          { name: "অত্যধিক জন্মহার — খাদ্য ও বাসস্থান সীমিত" },
+          { name: "অস্তিত্বের জন্য সংগ্রাম — অন্তঃপ্রজাতি, আন্তঃপ্রজাতি ও পরিবেশের সঙ্গে" },
+          { name: "প্রকরণ — কোনো দুটি জীব হুবহু এক নয়" },
+          { name: "যোগ্যতমের উদ্বর্তন ও প্রাকৃতিক নির্বাচন — অনুকূল প্রকরণযুক্ত জীব টিকে থাকে" },
+          { name: "নতুন প্রজাতির উৎপত্তি — অনুকূল প্রকরণ জমে জমে" },
+          { name: "দুর্বলতা — প্রকরণের কারণ ব্যাখ্যা করতে পারেননি" }
+        ]},
+        { name: "অভিব্যক্তির প্রমাণ", children: [
+          { name: "জীবাশ্ম — ঘোড়ার বিবর্তন: ইওহিপ্পাস → মেসোহিপ্পাস → মেরিচিপ্পাস → প্লিওহিপ্পাস → ইকুয়াস" },
+          { name: "ঘোড়ার পরিবর্তন — আকার বাড়ে, আঙুল কমে একটি খুর, দাঁত বদলায়" },
+          { name: "সমসংস্থ অঙ্গ — উৎপত্তি এক, কাজ ভিন্ন (মানুষের হাত, তিমির ফ্লিপার, বাদুড়ের ডানা) ; অপসারী বিবর্তন" },
+          { name: "সমবৃত্তীয় অঙ্গ — কাজ এক, উৎপত্তি ভিন্ন (পাখির ডানা, পতঙ্গের ডানা) ; অভিসারী বিবর্তন" },
+          { name: "নিষ্ক্রিয় অঙ্গ — মানুষের অ্যাপেনডিক্স, কক্সিস, আক্কেল দাঁত, কর্ণপেশি" },
+          { name: "মেরুদণ্ডীর হৃৎপিণ্ড — মাছ 2, উভচর 3, সরীসৃপ অসম্পূর্ণ 4, পাখি ও স্তন্যপায়ী 4 প্রকোষ্ঠ" },
+          { name: "ভ্রূণতত্ত্ব — বিভিন্ন মেরুদণ্ডীর প্রাথমিক ভ্রূণ সদৃশ ; সবার ভ্রূণে ফুলকা ছিদ্র" },
+          { name: "শারীরবৃত্তীয় প্রমাণ — নাইট্রোজেনঘটিত বর্জ্য: মাছে অ্যামোনিয়া, স্তন্যপায়ীতে ইউরিয়া, পাখিতে ইউরিক অ্যাসিড" }
+        ]},
+        { name: "অভিযোজন", children: [
+          { name: "সংজ্ঞা — পরিবেশে টিকে থাকার জন্য জীবের গঠন ও আচরণের স্থায়ী পরিবর্তন" },
+          { name: "মরু উদ্ভিদ (ফণীমনসা) — পাতা কাঁটায় পরিণত, রসালো সবুজ পর্ণকাণ্ড, পুরু কিউটিকল, গভীর মূল" },
+          { name: "লবণাম্বু উদ্ভিদ (সুন্দরী, গরান) — শ্বাসমূল, ঠেসমূল, জরায়ুজ অঙ্কুরোদ্গম" },
+          { name: "উট — কুঁজে চর্বি, পাকস্থলীতে জলথলি, পায়ে চওড়া প্যাড, নাসারন্ধ্র বন্ধ করতে পারে" },
+          { name: "মাছ — মাকু আকৃতির দেহ, আঁশ, পাখনা, ফুলকা, পটকা" },
+          { name: "পায়রা — মাকু আকৃতি, পালক, ফাঁপা হাড়, বায়ুথলি (দ্বিশ্বসন)" },
+          { name: "সিল ও তিমি — চামড়ার নিচে পুরু চর্বির স্তর (ব্লাবার) ঠান্ডা থেকে রক্ষা করে" }
+        ]},
+        { name: "প্রাণীর আচরণ", children: [
+          { name: "মৌমাছির নাচ — খাদ্য কাছে হলে বৃত্ত নাচ, দূরে হলে ওয়াগল (লেজ নাড়া) নাচ" },
+          { name: "শিম্পাঞ্জির বুদ্ধিমত্তা — কাঠি দিয়ে উইপোকা ধরা, পাথর দিয়ে বাদাম ভাঙা" },
+          { name: "পাখির পরিযান — শীতে খাদ্য ও উষ্ণতার জন্য দূরদেশে যাওয়া" }
+        ]}
+      ]},
+      { no: 5, name: "পরিবেশ, তার সম্পদ এবং তাদের সংরক্ষণ", children: [
+        { name: "নাইট্রোজেন চক্র", children: [
+          { name: "অজীবজ সংবন্ধন — বজ্রপাতে N₂ থেকে নাইট্রোজেনের অক্সাইড" },
+          { name: "মিথোজীবী সংবন্ধন — Rhizobium, শিম্বগোত্রীয় উদ্ভিদের মূল-অর্বুদে" },
+          { name: "মুক্তজীবী সংবন্ধন — Azotobacter, Clostridium ; নীলাভ সবুজ শৈবাল (Nostoc, Anabaena)" },
+          { name: "অ্যামোনিফিকেশন — মৃতদেহের প্রোটিন → অ্যামোনিয়া" },
+          { name: "নাইট্রিফিকেশন — Nitrosomonas: NH₃ → নাইট্রাইট ; Nitrobacter: নাইট্রাইট → নাইট্রেট" },
+          { name: "ডিনাইট্রিফিকেশন — Pseudomonas: নাইট্রেট → N₂ (বায়ুতে ফিরে যায়)" }
+        ]},
+        { name: "পরিবেশ দূষণ", children: [
+          { name: "বায়ুদূষক — CO, SO₂, নাইট্রোজেনের অক্সাইড, ভাসমান কণা (SPM)" },
+          { name: "বায়ুদূষণের ফল — হাঁপানি, ফুসফুসের রোগ, অ্যাসিড বৃষ্টি, ধোঁয়াশা" },
+          { name: "আর্সেনিক দূষণ — ভৌমজলে ; আর্সেনিকোসিস (ত্বকে কালো দাগ)" },
+          { name: "ফ্লুওরাইড দূষণ — ফ্লুওরোসিস (দাঁত ও হাড়ের ক্ষতি)" },
+          { name: "ইউট্রোফিকেশন — সার মেশা জলে শৈবালের অতিবৃদ্ধি, O₂ কমে মাছ মরে" },
+          { name: "শব্দদূষণ — একক ডেসিবেল (dB) ; শ্রবণ ক্ষতি, অনিদ্রা, উচ্চ রক্তচাপ" }
+        ]},
+        { name: "প্রাকৃতিক সম্পদ ও সংরক্ষণ", children: [
+          { name: "নবীকরণযোগ্য ও অ-নবীকরণযোগ্য — বন, জল বনাম কয়লা, পেট্রোলিয়াম" },
+          { name: "মৃত্তিকা সংরক্ষণ — ধাপচাষ, ফালি চাষ, শস্যাবর্তন, বনসৃজন" },
+          { name: "জল সংরক্ষণ — বৃষ্টির জল সংরক্ষণ (রেন ওয়াটার হারভেস্টিং)" },
+          { name: "জনগণের ভূমিকা — চিপকো আন্দোলন (গাছ জড়িয়ে ধরে বৃক্ষচ্ছেদন রোধ), বিষ্ণোই সম্প্রদায়" }
+        ]},
+        { name: "জীববৈচিত্র্য", children: [
+          { name: "প্রকার — জিনগত, প্রজাতিগত, বাস্তুতান্ত্রিক" },
+          { name: "হটস্পট — অতি সমৃদ্ধ অথচ বিপন্ন অঞ্চল ; ভারতে হিমালয়, পশ্চিমঘাট, ইন্দো-বার্মা, সুন্দাল্যান্ড" },
+          { name: "সংকটের কারণ — বাসস্থান ধ্বংস, চোরাশিকার, দূষণ, বহিরাগত প্রজাতি" },
+          { name: "ইন-সিটু সংরক্ষণ — নিজের বাসস্থানে: জাতীয় উদ্যান, অভয়ারণ্য, বায়োস্ফিয়ার রিজার্ভ, পবিত্র বন" },
+          { name: "এক্স-সিটু সংরক্ষণ — বাসস্থানের বাইরে: চিড়িয়াখানা, উদ্ভিদ উদ্যান, বীজ ব্যাংক, জিন ব্যাংক" },
+          { name: "রেড ডাটা বুক — IUCN প্রকাশিত বিপন্ন প্রজাতির তালিকা" },
+          { name: "বিশেষ প্রকল্প — ব্যাঘ্র প্রকল্প (1973), হস্তী প্রকল্প (1992), কুমির প্রকল্প" },
+          { name: "সুন্দরবন — রয়্যাল বেঙ্গল টাইগার" },
+          { name: "জলদাপাড়া ও গোরুমারা — একশৃঙ্গ গণ্ডার" },
+          { name: "বক্সা — ব্যাঘ্র প্রকল্প" },
+          { name: "সিঙ্গালিলা ও নেওড়া ভ্যালি — রেড পান্ডা" },
+          { name: "যৌথ বন পরিচালনা (JFM) — স্থানীয় মানুষ ও বন দফতর মিলে ; শুরু আরাবাড়ি (মেদিনীপুর)" }
+        ]}
+      ]}
+    ]}
+  ]
+};
+/* ========================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = s => String(s).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const txt = s => DATA.bnDigits ? bn(s) : String(s);
+const label = (name) => {
+  const s = txt(name), i = s.indexOf(" — ");
+  return i < 0 ? esc(s) : `<span class="k">${esc(s.slice(0, i))}</span><span class="v"> — ${esc(s.slice(i + 3))}</span>`;
+};
+const branch = (n, depth, num, id) => {
+  const kids = n.children || [];
+  const tg = kids.length ? " tg" : "";
+  const lab = depth === 0
+    ? `<span class="ch${tg}"><span class="no">${DATA.latinNo ? num : bn(num)}.</span> ${esc(txt(n.name))}</span>`
+    : `<span class="tp${tg}">${label(n.name)}</span>`;
+  return `<li${id ? ` id="${id}"` : ""}>${lab}${kids.length ? `<ul>${kids.map(k => branch(k, depth + 1)).join("")}</ul>` : ""}</li>`;
+};
+document.getElementById("root").textContent = DATA.name;
+const subs = document.getElementById("subjects");
+subs.style.setProperty("--n", Math.max(1, DATA.children.length));
+subs.innerHTML = DATA.children.map((s, ci) => {
+  let auto = 0;
+  const groups = s.groups || [{ children: s.children || [] }];
+  const body = groups.map(g => {
+    const kids = g.children || [];
+    return (g.name ? `<div class="grp">${esc(g.name)}</div>` : "") +
+      (kids.length ? `<ul class="tree">${kids.map(k => { const n = k.no ?? ++auto; return branch(k, 0, n, `c${ci + 1}-${n}`); }).join("")}</ul>` : `<p class="empty">অধ্যায় শীঘ্রই যোগ হবে</p>`);
+  }).join("");
+  return `<div class="col ${esc(s.cls || "")}"><div class="subj">${esc(s.name)}</div>${body}</div>`;
+}).join("");
+
+/* click a branch to hide / show what is under it */
+subs.addEventListener("click", e => {
+  const t = e.target.closest(".tg");
+  if (t) t.parentElement.classList.toggle("shut");
+});
+const all = () => subs.querySelectorAll("li:has(>ul)");
+document.getElementById("openAll").onclick = () => all().forEach(li => li.classList.remove("shut"));
+document.getElementById("closeAll").onclick = () => all().forEach(li => li.classList.add("shut"));
+/* opened from the index with #c1-3 etc.: jump to that chapter */
+const jump = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) { t.classList.remove("shut"); t.scrollIntoView({ block: "start" }); } };
+jump(); document.fonts.ready.then(jump); addEventListener("hashchange", jump);
+const me = location.pathname.split("/").pop();
+document.querySelectorAll(".nav a").forEach(a => { if (a.getAttribute("href") === me) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গণিত — পড়ার গাছ</title>
+<meta name="claude:search" content="A printable Bengali study tree for Madhyamik mathematics (গণিত), all 26 chapters grouped by branch with key formulas and theorems as leaves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy revision chart for a Madhyamik (WBBSE Class X) student
+   IDEA: a printed syllabus tree pinned above a study desk
+   PICTURE: root, a trunk splitting into columns, numbered chapters, topics on elbow lines, and every last leaf a single fact to remember
+   COLOUR and TYPE: white paper, navy ink, one colour per column; Tiro Bangla for headings, Hind Siliguri for text
+   LAYOUT: A4 sheet, two columns that grow downward; click any branch to hide/show it for self-testing */
+@page{size:A4;margin:12mm}
+:root{color-scheme:light dark;--desk:light-dark(#e6e9ef,#191c23);
+  --paper:#fff;--ink:#1b2235;--mute:#5e677b;--line:#8b95a9;--root:#1b2235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);font:16px/1.4 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+
+/* toolbar (screen only) */
+.bar{max-width:210mm;margin:16px auto 10px;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:light-dark(#4b5466,#a3abbd);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{color:inherit;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid light-dark(#c5ccd8,#3a4150)}
+.nav a[aria-current]{background:light-dark(#1b2235,#e6e9ef);color:light-dark(#fff,#1b2235);border-color:transparent}
+.acts{display:flex;gap:6px}
+.acts button{font:inherit;font-size:13.5px;padding:4px 11px;border-radius:7px;border:1px solid light-dark(#c5ccd8,#3a4150);background:light-dark(#fff,#242833);color:light-dark(#1b2235,#e6e9ef);cursor:pointer}
+.acts .pdf{background:#1f5fbf;color:#fff;border-color:transparent;font-weight:600}
+.bar .nav+.nav{flex-basis:100%}
+.hint{max-width:210mm;margin:0 auto 10px;padding:0 12px;color:light-dark(#4b5466,#a3abbd);font-size:13.5px}
+
+.sheet{width:min(210mm,100% - 24px);margin:0 auto 32px;background:var(--paper);color:var(--ink);
+  padding:clamp(18px,4vw,14mm) clamp(12px,3.5vw,12mm);border-radius:4px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+
+/* header + root */
+.top{text-align:center}
+.kicker{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.root{display:inline-block;background:var(--root);color:#fff;font:400 clamp(26px,5vw,34px)/1.15 "Tiro Bangla",serif;padding:10px 34px;border-radius:14px}
+.trunk{width:2px;height:20px;background:var(--line);margin:0 auto}
+
+/* columns */
+.subjects{--n:2;--gap:8mm;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--gap);position:relative;padding-top:20px}
+.subjects::before{content:"";position:absolute;top:0;height:2px;background:var(--line);
+  left:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)))}
+.col{position:relative}
+.col::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line);transform:translateX(-1px)}
+.phy{--c:#1f5fbf;--cbg:#eaf1fd}
+.che{--c:#cf5c0c;--cbg:#fdf0e6}
+.grn{--c:#1d8a5a;--cbg:#e7f6ee}
+.tea{--c:#0f7c86;--cbg:#e4f5f6}
+.pur{--c:#6a3fb5;--cbg:#f1ebfb}
+.red{--c:#b0353a;--cbg:#fbeced}
+.brn{--c:#8a5a14;--cbg:#f8f0e2}
+.subj{display:block;text-align:center;background:var(--c);color:#fff;font:400 20px/1.25 "Tiro Bangla",serif;padding:8px 12px;border-radius:10px}
+.grp{margin:16px 0 0 4px;padding:0 0 3px 6px;font-weight:700;font-size:15px;color:var(--c);border-bottom:1.5px dashed color-mix(in srgb,var(--c) 50%,#fff)}
+
+/* indented tree with elbow lines */
+.tree,.tree ul{list-style:none;margin:0;padding:0 0 0 20px}
+.tree{padding-left:18px;margin-left:14px}
+.tree li{position:relative;padding:5px 0 0}
+.tree li::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:2px solid var(--c)}
+.tree li:last-child::before{bottom:auto;height:var(--mid)}
+.tree li::after{content:"";position:absolute;left:-14px;top:var(--mid);width:11px;border-top:2px solid var(--c)}
+.tree>li{--mid:22px}
+.tree>li:first-child{padding-top:12px;--mid:29px}
+.tree ul li{--mid:17px}
+.tree ul li::before,.tree ul li::after{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.tree ul ul li{--mid:14px}
+.tree li:not(:has(>ul)){break-inside:avoid}
+
+.ch{display:inline-block;max-width:100%;background:var(--cbg);border:1.5px solid var(--c);border-radius:8px;padding:4px 11px;font-weight:600;font-size:16px;line-height:22px}
+.ch .no{color:var(--c);font-weight:700}
+.tp{display:inline-block;max-width:100%;border:1px solid #d5dae4;border-radius:6px;padding:2px 8px;font-size:14.5px;line-height:20px;background:#fff;font-weight:600}
+.tree ul ul .tp{border:0;padding:1px 3px;font-size:13.5px;line-height:18px;font-weight:500}
+.tp .k{font-weight:600}
+.tp .v{font-weight:400;color:var(--mute)}
+.tree ul ul .tp:not(:has(.k)){color:#2d3548}
+.tg{cursor:pointer;user-select:none}
+.tg::after{content:" ▾";color:var(--c);font-size:.75em;font-weight:700}
+li.shut>.tg::after{content:" ▸ …"}
+li.shut>ul{display:none}
+.tree li:target>.ch{outline:3px solid var(--c);outline-offset:2px}
+.tree>li{scroll-margin-top:16px}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 0 16px}
+
+.foot{margin-top:9mm;padding-top:6px;border-top:1px dashed #cfd5df;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+
+@media(max-width:640px){
+  .subjects{grid-template-columns:minmax(0,1fr);gap:22px}
+  .subjects::before,.col::before{display:none}
+}
+@media print{
+  body{background:#fff}
+  .bar,.hint{display:none}
+  .sheet{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  .subjects{--gap:6mm;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:0 var(--gap)}
+  .subjects::before,.col::before{display:block!important}
+  .tg::after{content:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <nav class="nav" aria-label="বিষয়">
+    <a href="index.html">⌂ হোম</a>
+    <a href="bangla-tree.html">বাংলা</a>
+    <a href="english-tree.html">English</a>
+    <a href="ganit-tree.html">গণিত</a>
+    <a href="bhouto-bigyan-tree.html">ভৌত বিজ্ঞান</a>
+    <a href="jibon-bigyan-tree.html">জীবন বিজ্ঞান</a>
+    <a href="itihas-tree.html">ইতিহাস</a>
+    <a href="bhugol-tree.html">ভূগোল</a>
+  </nav>
+  <nav class="nav" aria-label="অংশ">
+    <a href="ganit-tree.html">পড়ার গাছ</a>
+    <a href="ganit-short.html">সংক্ষিপ্ত প্রশ্নোত্তর</a>
+    <a href="ganit-saq.html">২–৩ নম্বরের প্রশ্ন</a>
+    <a href="ganit-broad.html">রচনাধর্মী প্রশ্ন</a>
+  </nav>
+  <div class="acts">
+    <button type="button" id="openAll">সব খোলো</button>
+    <button type="button" id="closeAll">শুধু অধ্যায়</button>
+    <button type="button" class="pdf" onclick="print()">⤓ PDF সেভ করো</button>
+  </div>
+</div>
+<p class="hint">রিভিশনের নিয়ম: যেকোনো শাখায় ক্লিক করলে তার ভেতরের পয়েন্ট লুকোবে — আগে নিজে মনে করো, তারপর আবার ক্লিক করে মিলিয়ে নাও। শেষ পাতাগুলো (leaf) এক-একটি মনে রাখার মতো তথ্য।</p>
+<main class="sheet">
+  <header class="top">
+    <p class="kicker">মাধ্যমিক (WBBSE) · দশম শ্রেণি</p>
+    <div class="root" id="root"></div>
+    <div class="trunk"></div>
+  </header>
+  <section class="subjects" id="subjects"></section>
+  <footer class="foot"><span>নাম: ______________________</span><span>তারিখ: ____________</span></footer>
+</main>
+<script>
+{
+/* ===== এখানে বিষয়বস্তু লেখা হবে (content goes here) =====
+   প্রতিটি কলামে children (অথবা groups → children)-এর ভেতরে অধ্যায়, অধ্যায়ের children-এ টপিক।
+   no: পাঠ্যবইয়ের অধ্যায় নম্বর (না দিলে নিজে থেকে ১, ২, ৩…)।
+   শেষ পাতায় "বিষয় — তথ্য" লিখলে বিষয়টি গাঢ় আর তথ্যটি হালকা রঙে দেখাবে। */
+const DATA = {
+  name: "গণিত",
+  children: [
+    { name: "পাটীগণিত · বীজগণিত · পরিমিতি · রাশিবিজ্ঞান", cls: "phy", groups: [
+      { name: "বীজগণিত", children: [
+        { no: 1, name: "একচলবিশিষ্ট দ্বিঘাত সমীকরণ", children: [
+          { name: "সাধারণ রূপ — ax² + bx + c = 0, যেখানে a ≠ 0" },
+          { name: "বীজ — সর্বাধিক 2টি" },
+          { name: "সমাধান পদ্ধতি", children: [
+            { name: "উৎপাদকে বিশ্লেষণ — মধ্যপদ বিশ্লেষণ করে দুটি উৎপাদক" },
+            { name: "বর্গপূর্ণ করা — দুই দিকে (b/2a)² যোগ করে" },
+            { name: "শ্রীধর আচার্যের সূত্র — x = [−b ± √(b² − 4ac)] / 2a" }
+          ]},
+          { name: "নিরূপক (D = b² − 4ac)", children: [
+            { name: "D > 0 — বীজ বাস্তব ও অসমান" },
+            { name: "D = 0 — বীজ বাস্তব ও সমান (প্রতিটি −b/2a)" },
+            { name: "D < 0 — কোনো বাস্তব বীজ নেই" }
+          ]},
+          { name: "বীজ ও সহগের সম্পর্ক", children: [
+            { name: "যোগফল — α + β = −b/a" },
+            { name: "গুণফল — αβ = c/a" },
+            { name: "বীজ থেকে সমীকরণ — x² − (α + β)x + αβ = 0" },
+            { name: "কাজের অভেদ — α² + β² = (α + β)² − 2αβ" }
+          ]},
+          { name: "প্রয়োগ — বাস্তব সমস্যা থেকে সমীকরণ গঠন ; ঋণাত্মক উত্তর বাদ" }
+        ]},
+        { no: 5, name: "অনুপাত ও সমানুপাত", children: [
+          { name: "অনুপাত — একই জাতীয় দুটি রাশির তুলনা a : b ; কোনো একক নেই" },
+          { name: "প্রকার — গুরু অনুপাত (a > b), লঘু অনুপাত (a < b), সাম্যানুপাত (a = b)" },
+          { name: "ব্যস্ত অনুপাত — a : b-এর ব্যস্ত b : a" },
+          { name: "মিশ্র (যৌগিক) অনুপাত — a : b ও c : d থেকে ac : bd" },
+          { name: "সমানুপাত — a : b = c : d হলে ad = bc (প্রান্তীয় রাশির গুণফল = মধ্য রাশির গুণফল)" },
+          { name: "চতুর্থ সমানুপাতী — a : b = c : x হলে x = bc/a" },
+          { name: "ক্রমিক সমানুপাত — a : b = b : c হলে b² = ac" },
+          { name: "মধ্যসমানুপাতী — b = √(ac)" },
+          { name: "তৃতীয় সমানুপাতী — c = b²/a" },
+          { name: "সমানুপাতের ধর্ম", children: [
+            { name: "একান্তর — a/b = c/d হলে a/c = b/d" },
+            { name: "ব্যস্তকরণ — b/a = d/c" },
+            { name: "যোগ — (a + b)/b = (c + d)/d" },
+            { name: "ভাগ — (a − b)/b = (c − d)/d" },
+            { name: "যোগ-ভাগ — (a + b)/(a − b) = (c + d)/(c − d)" },
+            { name: "সংযোজন — a/b = c/d = e/f হলে প্রতিটি = (a + c + e)/(b + d + f)" }
+          ]},
+          { name: "k পদ্ধতি — প্রতিটি অনুপাত = k ধরে মান বসিয়ে প্রমাণ" }
+        ]},
+        { no: 9, name: "দ্বিঘাত করণী", children: [
+          { name: "করণী — √a যেখানে a ধনাত্মক মূলদ কিন্তু √a অমূলদ" },
+          { name: "বিশুদ্ধ ও মিশ্র করণী — √5 বিশুদ্ধ ; 3√2 মিশ্র" },
+          { name: "সদৃশ করণী — একই অমূলদ অংশ (2√3 ও 5√3)" },
+          { name: "অনুবন্ধী (পূরক) করণী — √a + √b ও √a − √b ; গুণফল a − b (মূলদ)" },
+          { name: "হরের মূলদকরণ — হর ও লবকে হরের অনুবন্ধী দিয়ে গুণ" },
+          { name: "যোগ-বিয়োগ — শুধু সদৃশ করণী যোগ-বিয়োগ হয়" },
+          { name: "মান নির্ণয় — x = √a + √b হলে 1/x, x + 1/x, x² + 1/x² ধরনের সমস্যা" }
+        ]},
+        { no: 13, name: "ভেদ", children: [
+          { name: "সরল ভেদ — x ∝ y ⇒ x = ky" },
+          { name: "ব্যস্ত ভেদ — x ∝ 1/y ⇒ xy = k" },
+          { name: "যৌগিক ভেদ — x ∝ yz ⇒ x = kyz" },
+          { name: "যুক্ত ভেদ — x ∝ y (z স্থির) ও x ∝ z (y স্থির) হলে x ∝ yz" },
+          { name: "ভেদ ধ্রুবক — k ≠ 0" },
+          { name: "প্রয়োগ — সময় ও কার্য, বৃত্তের ক্ষেত্রফল ∝ ব্যাসার্ধ²" }
+        ]}
+      ]},
+      { name: "পাটীগণিত", children: [
+        { no: 2, name: "সরল সুদকষা", children: [
+          { name: "সুদ — I = Prt / 100" },
+          { name: "সুদ-আসল (সবৃদ্ধিমূল) — A = P + I" },
+          { name: "আসল — P = 100I / (rt)" },
+          { name: "হার — r = 100I / (Pt)" },
+          { name: "সময় — t = 100I / (Pr)" },
+          { name: "মাস থাকলে — সময়কে বছরে রূপান্তর (মাস ÷ 12)" }
+        ]},
+        { no: 6, name: "চক্রবৃদ্ধি সুদ ও সমহার বৃদ্ধি বা হ্রাস", children: [
+          { name: "সবৃদ্ধিমূল — A = P(1 + r/100)ⁿ" },
+          { name: "চক্রবৃদ্ধি সুদ — A − P" },
+          { name: "ষাণ্মাসিক — হার r/2, সময় 2n" },
+          { name: "ত্রৈমাসিক — হার r/4, সময় 4n" },
+          { name: "বিভিন্ন বছরে বিভিন্ন হার — A = P(1 + r₁/100)(1 + r₂/100)…" },
+          { name: "2 বছরে চক্রবৃদ্ধি ও সরল সুদের পার্থক্য — P(r/100)²" },
+          { name: "সমহার বৃদ্ধি — জনসংখ্যা বা উৎপাদন: P(1 + r/100)ⁿ" },
+          { name: "সমহার হ্রাস (অবচয়) — যন্ত্রের মূল্য: P(1 − r/100)ⁿ" }
+        ]},
+        { no: 14, name: "অংশীদারি কারবার", children: [
+          { name: "সরল অংশীদারি — সবার মূলধন সমান সময়ের জন্য ; লাভ মূলধনের অনুপাতে" },
+          { name: "মিশ্র অংশীদারি — সময় ভিন্ন ; লাভ (মূলধন × সময়)-এর অনুপাতে" },
+          { name: "কার্যনির্বাহী অংশীদার — কারবার চালায়, আলাদা পারিশ্রমিক পায়" },
+          { name: "লোকসান — লাভের মতো একই অনুপাতে ভাগ" }
+        ]}
+      ]},
+      { name: "পরিমিতি", children: [
+        { no: 4, name: "আয়তঘন", children: [
+          { name: "আয়তন — l × b × h" },
+          { name: "সমগ্রতলের ক্ষেত্রফল — 2(lb + bh + hl)" },
+          { name: "চার দেওয়ালের ক্ষেত্রফল — 2h(l + b)" },
+          { name: "কর্ণ — √(l² + b² + h²)" },
+          { name: "ঘনক — আয়তন a³ ; সমগ্রতল 6a² ; কর্ণ √3·a" },
+          { name: "গঠন — 6টি তল, 12টি ধার, 8টি শীর্ষবিন্দু" }
+        ]},
+        { no: 8, name: "লম্ব বৃত্তাকার চোঙ", children: [
+          { name: "বক্রতলের ক্ষেত্রফল — 2πrh" },
+          { name: "সমগ্রতলের ক্ষেত্রফল — 2πr(r + h)" },
+          { name: "আয়তন — πr²h" },
+          { name: "ফাঁপা চোঙ — আয়তন πh(R² − r²)" },
+          { name: "গঠন — 2টি সমতল ও 1টি বক্রতল" }
+        ]},
+        { no: 12, name: "গোলক", children: [
+          { name: "গোলকের তলের ক্ষেত্রফল — 4πr²" },
+          { name: "গোলকের আয়তন — (4/3)πr³" },
+          { name: "অর্ধগোলকের বক্রতল — 2πr²" },
+          { name: "নিরেট অর্ধগোলকের সমগ্রতল — 3πr²" },
+          { name: "অর্ধগোলকের আয়তন — (2/3)πr³" },
+          { name: "ফাঁপা গোলক — আয়তন (4/3)π(R³ − r³)" }
+        ]},
+        { no: 16, name: "লম্ব বৃত্তাকার শঙ্কু", children: [
+          { name: "হেলানো উচ্চতা — l = √(r² + h²)" },
+          { name: "বক্রতলের ক্ষেত্রফল — πrl" },
+          { name: "সমগ্রতলের ক্ষেত্রফল — πr(l + r)" },
+          { name: "আয়তন — (1/3)πr²h" },
+          { name: "চোঙের সঙ্গে তুলনা — একই ভূমি ও উচ্চতায় শঙ্কুর আয়তন = চোঙের এক-তৃতীয়াংশ" }
+        ]},
+        { no: 19, name: "বিভিন্ন ঘনবস্তু সংক্রান্ত বাস্তব সমস্যা", children: [
+          { name: "গলিয়ে নতুন বস্তু — আয়তন অপরিবর্তিত থাকে" },
+          { name: "রং বা খরচ — ক্ষেত্রফল × প্রতি একক খরচ" },
+          { name: "জল প্রবাহ — প্রতি সেকেন্ডে প্রবাহ = প্রস্থচ্ছেদ × বেগ" },
+          { name: "একক রূপান্তর — 1 লিটার = 1000 ঘন সেমি ; 1 ঘন মিটার = 1000 লিটার" }
+        ]}
+      ]},
+      { name: "রাশিবিজ্ঞান", children: [
+        { no: 26, name: "রাশিবিজ্ঞান: গড়, মধ্যমা, ওজাইভ, সংখ্যাগুরুমান", children: [
+          { name: "গড়", children: [
+            { name: "প্রত্যক্ষ পদ্ধতি — x̄ = Σfx / Σf" },
+            { name: "কল্পিত গড় পদ্ধতি — x̄ = A + Σfd / Σf" },
+            { name: "ক্রম-বিচ্যুতি পদ্ধতি — x̄ = A + (Σfu / Σf) × h" }
+          ]},
+          { name: "মধ্যমা", children: [
+            { name: "n বিজোড় — (n + 1)/2-তম পদ" },
+            { name: "n জোড় — n/2-তম ও (n/2 + 1)-তম পদের গড়" },
+            { name: "শ্রেণিবদ্ধ তথ্য — Me = l + [(n/2 − cf) / f] × h" },
+            { name: "আগে — পদগুলি মানের ক্রমে সাজাতে হয়" }
+          ]},
+          { name: "ওজাইভ", children: [
+            { name: "সংজ্ঞা — ক্রমযৌগিক পরিসংখ্যা রেখা" },
+            { name: "প্রকার — ‘অপেক্ষা কম’ ও ‘অপেক্ষা বেশি’ ওজাইভ" },
+            { name: "মধ্যমা নির্ণয় — দুটি ওজাইভের ছেদবিন্দুর ভুজ = মধ্যমা" }
+          ]},
+          { name: "সংখ্যাগুরুমান", children: [
+            { name: "সংজ্ঞা — সবচেয়ে বেশি পরিসংখ্যার মান" },
+            { name: "শ্রেণিবদ্ধ তথ্য — Mo = l + [(f₁ − f₀) / (2f₁ − f₀ − f₂)] × h" },
+            { name: "সম্পর্ক — সংখ্যাগুরুমান = 3 × মধ্যমা − 2 × গড়" }
+          ]}
+        ]}
+      ]}
+    ]},
+    { name: "জ্যামিতি · ত্রিকোণমিতি", cls: "pur", groups: [
+      { name: "জ্যামিতি (উপপাদ্য)", children: [
+        { no: 3, name: "বৃত্ত সম্পর্কিত উপপাদ্য", children: [
+          { name: "সংজ্ঞা — জ্যা, ব্যাস (দীর্ঘতম জ্যা), উপচাপ ও অধিচাপ, বৃত্তাংশ, বৃত্তকলা, সমকেন্দ্রীয় বৃত্ত" },
+          { name: "উপপাদ্য — কেন্দ্র থেকে ব্যাস ভিন্ন জ্যা-এর মধ্যবিন্দুর সংযোজক রেখা জ্যা-এর উপর লম্ব" },
+          { name: "বিপরীত — কেন্দ্র থেকে জ্যা-এর উপর লম্ব জ্যাকে সমদ্বিখণ্ডিত করে" },
+          { name: "সমান জ্যা — কেন্দ্র থেকে সমদূরবর্তী ; বিপরীতও সত্য" },
+          { name: "তিনটি অসমরেখ বিন্দু — দিয়ে একটি এবং কেবল একটি বৃত্ত আঁকা যায়" },
+          { name: "কাজের কথা — ব্যাসার্ধ² = (অর্ধ জ্যা)² + (কেন্দ্র থেকে দূরত্ব)²" }
+        ]},
+        { no: 7, name: "বৃত্তস্থ কোণ সম্পর্কিত উপপাদ্য", children: [
+          { name: "কেন্দ্রস্থ কোণ — একই চাপের উপর কেন্দ্রস্থ কোণ বৃত্তস্থ কোণের দ্বিগুণ" },
+          { name: "একই বৃত্তাংশস্থ কোণ — সকলেই সমান" },
+          { name: "অর্ধবৃত্তস্থ কোণ — সমকোণ" },
+          { name: "বিপরীত — বৃত্তস্থ কোণ সমকোণ হলে চাপটি অর্ধবৃত্ত (জ্যাটি ব্যাস)" },
+          { name: "সমবৃত্তস্থ শর্ত — দুটি বিন্দুর সংযোজক রেখাংশ একই পাশে অপর দুটি বিন্দুতে সমান কোণ উৎপন্ন করলে চারটি বিন্দু সমবৃত্তস্থ" }
+        ]},
+        { no: 10, name: "বৃত্তস্থ চতুর্ভুজ সম্পর্কিত উপপাদ্য", children: [
+          { name: "উপপাদ্য — বৃত্তস্থ চতুর্ভুজের বিপরীত কোণগুলি সম্পূরক (যোগফল 180°)" },
+          { name: "বিপরীত — চতুর্ভুজের বিপরীত কোণ সম্পূরক হলে শীর্ষবিন্দুগুলি সমবৃত্তস্থ" },
+          { name: "বহিঃস্থ কোণ — একটি বাহু বাড়ালে বহিঃস্থ কোণ = অন্তঃস্থ বিপরীত কোণ" },
+          { name: "বৃত্তস্থ সামান্তরিক — আয়তক্ষেত্র হয়" },
+          { name: "বৃত্তস্থ ট্রাপিজিয়াম — সমদ্বিবাহু হয়" }
+        ]},
+        { no: 15, name: "বৃত্তের স্পর্শক সংক্রান্ত উপপাদ্য", children: [
+          { name: "উপপাদ্য — স্পর্শক স্পর্শবিন্দুগামী ব্যাসার্ধের উপর লম্ব" },
+          { name: "বিপরীত — ব্যাসার্ধের প্রান্তে লম্ব রেখা বৃত্তের স্পর্শক" },
+          { name: "বহিঃস্থ বিন্দু থেকে দুটি স্পর্শক — দৈর্ঘ্য সমান ; কেন্দ্রে সমান কোণ উৎপন্ন করে" },
+          { name: "একান্তর বৃত্তাংশ — স্পর্শক ও জ্যা-এর মধ্যবর্তী কোণ = একান্তর বৃত্তাংশস্থ কোণ" },
+          { name: "দুটি বৃত্তের স্পর্শ — স্পর্শবিন্দু ও দুই কেন্দ্র সমরেখ" },
+          { name: "বহিঃস্পর্শ — কেন্দ্রদ্বয়ের দূরত্ব = R + r" },
+          { name: "অন্তঃস্পর্শ — কেন্দ্রদ্বয়ের দূরত্ব = R − r" },
+          { name: "সাধারণ স্পর্শক — সরল ও তির্যক" }
+        ]},
+        { no: 18, name: "সদৃশতা", children: [
+          { name: "সদৃশ বহুভুজ — অনুরূপ কোণ সমান এবং অনুরূপ বাহু সমানুপাতী" },
+          { name: "ত্রিভুজে — একটি শর্ত সত্য হলেই অন্যটি সত্য" },
+          { name: "থেলিসের উপপাদ্য — বাহুর সমান্তরাল রেখা অপর দুই বাহুকে সমানুপাতে ভাগ করে ; বিপরীতও সত্য" },
+          { name: "কোণ-কোণ-কোণ (AAA) — কোণগুলি সমান হলে সদৃশ" },
+          { name: "বাহু-বাহু-বাহু (SSS) — বাহুগুলি সমানুপাতী হলে সদৃশ" },
+          { name: "বাহু-কোণ-বাহু (SAS) — একটি কোণ সমান ও তার সংলগ্ন বাহু সমানুপাতী হলে সদৃশ" },
+          { name: "ক্ষেত্রফলের অনুপাত — সদৃশ ত্রিভুজে = অনুরূপ বাহুর বর্গের অনুপাত" },
+          { name: "সমকোণী ত্রিভুজে লম্ব — সমকৌণিক বিন্দু থেকে অতিভুজে লম্ব টানলে তিনটি ত্রিভুজ পরস্পর সদৃশ" }
+        ]},
+        { no: 22, name: "পিথাগোরাসের উপপাদ্য", children: [
+          { name: "উপপাদ্য — সমকোণী ত্রিভুজে অতিভুজ² = অপর দুই বাহুর বর্গের যোগফল" },
+          { name: "বিপরীত — কোনো বাহুর বর্গ অপর দুই বাহুর বর্গের যোগফল হলে তার বিপরীত কোণ সমকোণ" },
+          { name: "প্রমাণ — সদৃশতার সাহায্যে" },
+          { name: "পিথাগোরীয় ত্রয়ী — (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25)" }
+        ]}
+      ]},
+      { name: "জ্যামিতি (সম্পাদ্য)", children: [
+        { no: 11, name: "সম্পাদ্য: ত্রিভুজের পরিবৃত্ত ও অন্তর্বৃত্ত অঙ্কন", children: [
+          { name: "পরিবৃত্ত — বাহুগুলির লম্বসমদ্বিখণ্ডকের ছেদবিন্দু = পরিকেন্দ্র" },
+          { name: "পরিকেন্দ্রের অবস্থান — সূক্ষ্মকোণীতে ভিতরে, সমকোণীতে অতিভুজের মধ্যবিন্দুতে, স্থূলকোণীতে বাইরে" },
+          { name: "অন্তর্বৃত্ত — কোণগুলির অন্তর্সমদ্বিখণ্ডকের ছেদবিন্দু = অন্তঃকেন্দ্র (সবসময় ভিতরে)" },
+          { name: "অন্তর্ব্যাসার্ধ — অন্তঃকেন্দ্র থেকে যেকোনো বাহুর লম্বদূরত্ব" },
+          { name: "সমবাহু ত্রিভুজ — পরিকেন্দ্র ও অন্তঃকেন্দ্র একই বিন্দু" }
+        ]},
+        { no: 17, name: "সম্পাদ্য: বৃত্তের স্পর্শক অঙ্কন", children: [
+          { name: "বৃত্তের উপরের বিন্দুতে — ব্যাসার্ধ টেনে তার প্রান্তে লম্ব আঁকো" },
+          { name: "বহিঃস্থ বিন্দু থেকে — কেন্দ্র ও বিন্দুর সংযোজক রেখাংশকে ব্যাস ধরে বৃত্ত আঁকো ; ছেদবিন্দু দুটি স্পর্শবিন্দু" },
+          { name: "বৃত্তের ভিতরের বিন্দু থেকে — স্পর্শক আঁকা যায় না" }
+        ]},
+        { no: 21, name: "সম্পাদ্য: মধ্যসমানুপাতী নির্ণয়", children: [
+          { name: "সূত্র — a ও b-এর মধ্যসমানুপাতী x = √(ab)" },
+          { name: "অঙ্কন — (a + b) দৈর্ঘ্যকে ব্যাস করে অর্ধবৃত্ত ; সংযোগবিন্দুতে লম্বের দৈর্ঘ্য = √(ab)" },
+          { name: "√n অঙ্কন — a = n ও b = 1 নিয়ে" },
+          { name: "বর্গক্ষেত্র অঙ্কন — আয়তক্ষেত্র বা ত্রিভুজের সমান ক্ষেত্রফলের বর্গক্ষেত্র" }
+        ]}
+      ]},
+      { name: "ত্রিকোণমিতি", children: [
+        { no: 20, name: "ত্রিকোণমিতি: কোণ পরিমাপের ধারণা", children: [
+          { name: "ষষ্টিক পদ্ধতি — 1 সমকোণ = 90° ; 1° = 60′ ; 1′ = 60″" },
+          { name: "বৃত্তীয় পদ্ধতি — π রেডিয়ান = 180°" },
+          { name: "1 রেডিয়ান — ≈ 57° 17′ 44.8″ ; একটি ধ্রুবক কোণ" },
+          { name: "চাপের দৈর্ঘ্য — s = rθ (θ রেডিয়ানে)" },
+          { name: "ধনাত্মক ও ঋণাত্মক কোণ — ঘড়ির কাঁটার বিপরীতে ঘুরলে ধনাত্মক" },
+          { name: "ঘড়ির কাঁটা — মিনিটের কাঁটা 1 মিনিটে 6°, ঘণ্টার কাঁটা 1 মিনিটে ½°" }
+        ]},
+        { no: 23, name: "ত্রিকোণমিতিক অনুপাত এবং ত্রিকোণমিতিক অভেদাবলি", children: [
+          { name: "অনুপাত", children: [
+            { name: "sin θ — লম্ব / অতিভুজ" },
+            { name: "cos θ — ভূমি / অতিভুজ" },
+            { name: "tan θ — লম্ব / ভূমি = sin θ / cos θ" },
+            { name: "অন্যোন্যক — cosec θ = 1/sin θ ; sec θ = 1/cos θ ; cot θ = 1/tan θ" }
+          ]},
+          { name: "অভেদ", children: [
+            { name: "প্রথম — sin²θ + cos²θ = 1" },
+            { name: "দ্বিতীয় — sec²θ − tan²θ = 1" },
+            { name: "তৃতীয় — cosec²θ − cot²θ = 1" }
+          ]},
+          { name: "মানের সীমা (0° ≤ θ ≤ 90°) — 0 ≤ sin θ, cos θ ≤ 1 ; sec θ, cosec θ ≥ 1" },
+          { name: "আদর্শ কোণের মান", children: [
+            { name: "sin (0°, 30°, 45°, 60°, 90°) — 0, ½, 1/√2, √3/2, 1" },
+            { name: "cos (0°, 30°, 45°, 60°, 90°) — 1, √3/2, 1/√2, ½, 0" },
+            { name: "tan (0°, 30°, 45°, 60°, 90°) — 0, 1/√3, 1, √3, অসংজ্ঞাত" }
+          ]}
+        ]},
+        { no: 24, name: "পূরক কোণের ত্রিকোণমিতিক অনুপাত", children: [
+          { name: "sin ও cos — sin(90° − θ) = cos θ ; cos(90° − θ) = sin θ" },
+          { name: "tan ও cot — tan(90° − θ) = cot θ ; cot(90° − θ) = tan θ" },
+          { name: "sec ও cosec — sec(90° − θ) = cosec θ ; cosec(90° − θ) = sec θ" },
+          { name: "A + B = 90° হলে — sin A = cos B, tan A = cot B" },
+          { name: "প্রয়োগ — tan 1° · tan 2° · … · tan 89° = 1" }
+        ]},
+        { no: 25, name: "ত্রিকোণমিতিক অনুপাতের প্রয়োগ: উচ্চতা ও দূরত্ব", children: [
+          { name: "উন্নতি কোণ — অনুভূমিক রেখার উপরের বস্তুর দিকে তাকালে" },
+          { name: "অবনতি কোণ — অনুভূমিক রেখার নিচের বস্তুর দিকে তাকালে" },
+          { name: "সম্পর্ক — উন্নতি কোণ = অবনতি কোণ (একান্তর কোণ)" },
+          { name: "সমাধান — চিত্র এঁকে সমকোণী ত্রিভুজ ; সাধারণত tan θ = উচ্চতা / দূরত্ব" },
+          { name: "ছায়া — সূর্যের উন্নতি কোণ বাড়লে ছায়ার দৈর্ঘ্য কমে" }
+        ]}
+      ]}
+    ]}
+  ]
+};
+/* ========================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = s => String(s).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const txt = s => DATA.bnDigits ? bn(s) : String(s);
+const label = (name) => {
+  const s = txt(name), i = s.indexOf(" — ");
+  return i < 0 ? esc(s) : `<span class="k">${esc(s.slice(0, i))}</span><span class="v"> — ${esc(s.slice(i + 3))}</span>`;
+};
+const branch = (n, depth, num, id) => {
+  const kids = n.children || [];
+  const tg = kids.length ? " tg" : "";
+  const lab = depth === 0
+    ? `<span class="ch${tg}"><span class="no">${DATA.latinNo ? num : bn(num)}.</span> ${esc(txt(n.name))}</span>`
+    : `<span class="tp${tg}">${label(n.name)}</span>`;
+  return `<li${id ? ` id="${id}"` : ""}>${lab}${kids.length ? `<ul>${kids.map(k => branch(k, depth + 1)).join("")}</ul>` : ""}</li>`;
+};
+document.getElementById("root").textContent = DATA.name;
+const subs = document.getElementById("subjects");
+subs.style.setProperty("--n", Math.max(1, DATA.children.length));
+subs.innerHTML = DATA.children.map((s, ci) => {
+  let auto = 0;
+  const groups = s.groups || [{ children: s.children || [] }];
+  const body = groups.map(g => {
+    const kids = g.children || [];
+    return (g.name ? `<div class="grp">${esc(g.name)}</div>` : "") +
+      (kids.length ? `<ul class="tree">${kids.map(k => { const n = k.no ?? ++auto; return branch(k, 0, n, `c${ci + 1}-${n}`); }).join("")}</ul>` : `<p class="empty">অধ্যায় শীঘ্রই যোগ হবে</p>`);
+  }).join("");
+  return `<div class="col ${esc(s.cls || "")}"><div class="subj">${esc(s.name)}</div>${body}</div>`;
+}).join("");
+
+/* click a branch to hide / show what is under it */
+subs.addEventListener("click", e => {
+  const t = e.target.closest(".tg");
+  if (t) t.parentElement.classList.toggle("shut");
+});
+const all = () => subs.querySelectorAll("li:has(>ul)");
+document.getElementById("openAll").onclick = () => all().forEach(li => li.classList.remove("shut"));
+document.getElementById("closeAll").onclick = () => all().forEach(li => li.classList.add("shut"));
+/* opened from the index with #c1-3 etc.: jump to that chapter */
+const jump = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) { t.classList.remove("shut"); t.scrollIntoView({ block: "start" }); } };
+jump(); document.fonts.ready.then(jump); addEventListener("hashchange", jump);
+const me = location.pathname.split("/").pop();
+document.querySelectorAll(".nav a").forEach(a => { if (a.getAttribute("href") === me) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>

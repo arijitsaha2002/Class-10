@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English — পড়ার গাছ</title>
+<meta name="claude:search" content="A printable study tree for Madhyamik English: every Bliss lesson, grammar topic and writing format broken down to single revision points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy revision chart for a Madhyamik (WBBSE Class X) student
+   IDEA: a printed syllabus tree pinned above a study desk
+   PICTURE: root, a trunk splitting into columns, numbered chapters, topics on elbow lines, and every last leaf a single fact to remember
+   COLOUR and TYPE: white paper, navy ink, one colour per column; Tiro Bangla for headings, Hind Siliguri for text
+   LAYOUT: A4 sheet, two columns that grow downward; click any branch to hide/show it for self-testing */
+@page{size:A4;margin:12mm}
+:root{color-scheme:light dark;--desk:light-dark(#e6e9ef,#191c23);
+  --paper:#fff;--ink:#1b2235;--mute:#5e677b;--line:#8b95a9;--root:#1b2235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);font:16px/1.4 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+
+/* toolbar (screen only) */
+.bar{max-width:210mm;margin:16px auto 10px;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:light-dark(#4b5466,#a3abbd);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{color:inherit;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid light-dark(#c5ccd8,#3a4150)}
+.nav a[aria-current]{background:light-dark(#1b2235,#e6e9ef);color:light-dark(#fff,#1b2235);border-color:transparent}
+.acts{display:flex;gap:6px}
+.acts button{font:inherit;font-size:13.5px;padding:4px 11px;border-radius:7px;border:1px solid light-dark(#c5ccd8,#3a4150);background:light-dark(#fff,#242833);color:light-dark(#1b2235,#e6e9ef);cursor:pointer}
+.acts .pdf{background:#1f5fbf;color:#fff;border-color:transparent;font-weight:600}
+.bar .nav+.nav{flex-basis:100%}
+.hint{max-width:210mm;margin:0 auto 10px;padding:0 12px;color:light-dark(#4b5466,#a3abbd);font-size:13.5px}
+
+.sheet{width:min(210mm,100% - 24px);margin:0 auto 32px;background:var(--paper);color:var(--ink);
+  padding:clamp(18px,4vw,14mm) clamp(12px,3.5vw,12mm);border-radius:4px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+
+/* header + root */
+.top{text-align:center}
+.kicker{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.root{display:inline-block;background:var(--root);color:#fff;font:400 clamp(26px,5vw,34px)/1.15 "Tiro Bangla",serif;padding:10px 34px;border-radius:14px}
+.trunk{width:2px;height:20px;background:var(--line);margin:0 auto}
+
+/* columns */
+.subjects{--n:2;--gap:8mm;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--gap);position:relative;padding-top:20px}
+.subjects::before{content:"";position:absolute;top:0;height:2px;background:var(--line);
+  left:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)))}
+.col{position:relative}
+.col::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line);transform:translateX(-1px)}
+.phy{--c:#1f5fbf;--cbg:#eaf1fd}
+.che{--c:#cf5c0c;--cbg:#fdf0e6}
+.grn{--c:#1d8a5a;--cbg:#e7f6ee}
+.tea{--c:#0f7c86;--cbg:#e4f5f6}
+.pur{--c:#6a3fb5;--cbg:#f1ebfb}
+.red{--c:#b0353a;--cbg:#fbeced}
+.brn{--c:#8a5a14;--cbg:#f8f0e2}
+.subj{display:block;text-align:center;background:var(--c);color:#fff;font:400 20px/1.25 "Tiro Bangla",serif;padding:8px 12px;border-radius:10px}
+.grp{margin:16px 0 0 4px;padding:0 0 3px 6px;font-weight:700;font-size:15px;color:var(--c);border-bottom:1.5px dashed color-mix(in srgb,var(--c) 50%,#fff)}
+
+/* indented tree with elbow lines */
+.tree,.tree ul{list-style:none;margin:0;padding:0 0 0 20px}
+.tree{padding-left:18px;margin-left:14px}
+.tree li{position:relative;padding:5px 0 0}
+.tree li::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:2px solid var(--c)}
+.tree li:last-child::before{bottom:auto;height:var(--mid)}
+.tree li::after{content:"";position:absolute;left:-14px;top:var(--mid);width:11px;border-top:2px solid var(--c)}
+.tree>li{--mid:22px}
+.tree>li:first-child{padding-top:12px;--mid:29px}
+.tree ul li{--mid:17px}
+.tree ul li::before,.tree ul li::after{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.tree ul ul li{--mid:14px}
+.tree li:not(:has(>ul)){break-inside:avoid}
+
+.ch{display:inline-block;max-width:100%;background:var(--cbg);border:1.5px solid var(--c);border-radius:8px;padding:4px 11px;font-weight:600;font-size:16px;line-height:22px}
+.ch .no{color:var(--c);font-weight:700}
+.tp{display:inline-block;max-width:100%;border:1px solid #d5dae4;border-radius:6px;padding:2px 8px;font-size:14.5px;line-height:20px;background:#fff;font-weight:600}
+.tree ul ul .tp{border:0;padding:1px 3px;font-size:13.5px;line-height:18px;font-weight:500}
+.tp .k{font-weight:600}
+.tp .v{font-weight:400;color:var(--mute)}
+.tree ul ul .tp:not(:has(.k)){color:#2d3548}
+.tg{cursor:pointer;user-select:none}
+.tg::after{content:" ▾";color:var(--c);font-size:.75em;font-weight:700}
+li.shut>.tg::after{content:" ▸ …"}
+li.shut>ul{display:none}
+.tree li:target>.ch{outline:3px solid var(--c);outline-offset:2px}
+.tree>li{scroll-margin-top:16px}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 0 16px}
+
+.foot{margin-top:9mm;padding-top:6px;border-top:1px dashed #cfd5df;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+
+@media(max-width:640px){
+  .subjects{grid-template-columns:minmax(0,1fr);gap:22px}
+  .subjects::before,.col::before{display:none}
+}
+@media print{
+  body{background:#fff}
+  .bar,.hint{display:none}
+  .sheet{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  .subjects{--gap:6mm;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:0 var(--gap)}
+  .subjects::before,.col::before{display:block!important}
+  .tg::after{content:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <nav class="nav" aria-label="বিষয়">
+    <a href="index.html">⌂ হোম</a>
+    <a href="bangla-tree.html">বাংলা</a>
+    <a href="english-tree.html">English</a>
+    <a href="ganit-tree.html">গণিত</a>
+    <a href="bhouto-bigyan-tree.html">ভৌত বিজ্ঞান</a>
+    <a href="jibon-bigyan-tree.html">জীবন বিজ্ঞান</a>
+    <a href="itihas-tree.html">ইতিহাস</a>
+    <a href="bhugol-tree.html">ভূগোল</a>
+  </nav>
+  <nav class="nav" aria-label="অংশ">
+    <a href="english-tree.html">পড়ার গাছ</a>
+    <a href="english-short.html">সংক্ষিপ্ত প্রশ্নোত্তর</a>
+    <a href="english-saq.html">২–৩ নম্বরের প্রশ্ন</a>
+    <a href="english-broad.html">রচনাধর্মী প্রশ্ন</a>
+  </nav>
+  <div class="acts">
+    <button type="button" id="openAll">সব খোলো</button>
+    <button type="button" id="closeAll">শুধু অধ্যায়</button>
+    <button type="button" class="pdf" onclick="print()">⤓ PDF সেভ করো</button>
+  </div>
+</div>
+<p class="hint">রিভিশনের নিয়ম: যেকোনো শাখায় ক্লিক করলে তার ভেতরের পয়েন্ট লুকোবে — আগে নিজে মনে করো, তারপর আবার ক্লিক করে মিলিয়ে নাও। শেষ পাতাগুলো (leaf) এক-একটি মনে রাখার মতো তথ্য।</p>
+<main class="sheet">
+  <header class="top">
+    <p class="kicker">মাধ্যমিক (WBBSE) · দশম শ্রেণি</p>
+    <div class="root" id="root"></div>
+    <div class="trunk"></div>
+  </header>
+  <section class="subjects" id="subjects"></section>
+  <footer class="foot"><span>নাম: ______________________</span><span>তারিখ: ____________</span></footer>
+</main>
+<script>
+{
+/* ===== এখানে বিষয়বস্তু লেখা হবে (content goes here) =====
+   প্রতিটি কলামে children (অথবা groups → children)-এর ভেতরে অধ্যায়, অধ্যায়ের children-এ টপিক।
+   no: পাঠ্যবইয়ের অধ্যায় নম্বর (না দিলে নিজে থেকে ১, ২, ৩…)।
+   শেষ পাতায় "বিষয় — তথ্য" লিখলে বিষয়টি গাঢ় আর তথ্যটি হালকা রঙে দেখাবে। */
+const DATA = {
+  name: "English",
+  latinNo: true,
+  children: [
+    { name: "Literature", cls: "phy", children: [
+      { name: "Father's Help", children: [
+        { name: "Author — R. K. Narayan ; story from Malgudi Days" },
+        { name: "Characters — Swaminathan (Swami), Father, Mother, Samuel (class teacher), Headmaster" },
+        { name: "Monday morning — Swami hates school, pretends to have a headache" },
+        { name: "Father's reaction — refuses to let him stay home ; Mother takes Swami's side" },
+        { name: "Swami's lie — says Samuel is cruel and beats boys, so he is afraid to go" },
+        { name: "Father's letter — writes to the Headmaster complaining about Samuel ; Swami must deliver it" },
+        { name: "Swami's plan — goes late and tries to provoke Samuel so the complaint looks true" },
+        { name: "Samuel's behaviour — calm and kind that day ; only asks why he is late" },
+        { name: "The Headmaster — on leave for a week ; the letter can go only to him" },
+        { name: "Ending — Swami brings the letter back ; Father calls him a coward and says Samuel will \"skin\" him" },
+        { name: "Theme — a child's fear, lies and guilty conscience ; gentle humour" }
+      ]},
+      { name: "Fable", children: [
+        { name: "Poet — Ralph Waldo Emerson ; a poem in rhyming couplets" },
+        { name: "Characters — the Mountain and the Squirrel" },
+        { name: "Quarrel — the Mountain calls the Squirrel \"Little Prig\"" },
+        { name: "Squirrel's reply — \"Bun\" (the squirrel) answers calmly, not ashamed of its size" },
+        { name: "Squirrel's argument — it takes all sorts of things and weather to make a year and a sphere" },
+        { name: "Key line — \"If I cannot carry forests on my back, Neither can you crack a nut\"" },
+        { name: "Message — \"Talents differ; all is well and wisely put\" — everyone is important in their own way" }
+      ]},
+      { name: "The Passing Away of Bapu", children: [
+        { name: "Author — Nirmal Kumar Bose ; prose from My Days with Gandhi" },
+        { name: "Date and place — 30 January 1948 ; Birla House, New Delhi" },
+        { name: "Before the prayer — Gandhiji was late, talking with Sardar Patel" },
+        { name: "The shooting — shot by a young man on the way to the 5 p.m. prayer meeting" },
+        { name: "Nehru's broadcast — \"The light has gone out of our lives\"" },
+        { name: "Funeral — next day ; cremated at Rajghat on the bank of the Jamuna" },
+        { name: "Theme — grief of the nation ; Gandhiji's message of non-violence and love" }
+      ]},
+      { name: "My Own True Family", children: [
+        { name: "Poet — Ted Hughes ; a poem" },
+        { name: "The child — wanders into an oak wood and meets a strange old woman" },
+        { name: "The old woman — says the trees around are the child's \"true family\"" },
+        { name: "The promise — the child must plant a tree for every tree cut down" },
+        { name: "Child's oath — to protect and plant trees all through life" },
+        { name: "Theme — kinship of humans and trees ; nature conservation" }
+      ]},
+      { name: "Our Runaway Kite", children: [
+        { name: "Author — Lucy Maud Montgomery ; story told by Philippa" },
+        { name: "Setting — Big Half Moon island, where Father keeps the lighthouse" },
+        { name: "Family at first — Father, Claude (12) and Philippa (11) ; no relatives" },
+        { name: "Father's sadness — quarrelled with his brother long ago, lost touch with his sister" },
+        { name: "The kite — big red paper kite with gold tinsel stars and the children's names" },
+        { name: "The tear — Philippa trips on the rocks and tears it with her elbow" },
+        { name: "The patch — an old letter from the sitting-room bookcase" },
+        { name: "Runaway — the string snaps ; the kite flies to the mainland" },
+        { name: "Who found it — Dick and Mimi find it in a tree in the woods" },
+        { name: "Aunt Esther — their mother, Father's widowed sister ; recognises her own old letter on the patch" },
+        { name: "Reunion — she writes to Big Half Moon ; Father brings Aunt Esther, Dick and Mimi to live with them" },
+        { name: "Ending — \"We have relations now!\" — the family feels complete" },
+        { name: "Theme — family, belonging ; chance brings lost relatives together" }
+      ]},
+      { name: "Sea Fever", children: [
+        { name: "Poet — John Masefield ; a poem in 3 stanzas" },
+        { name: "Refrain — \"I must go down to the seas again\"" },
+        { name: "Stanza 1 — the lonely sea and sky, a tall ship and a star to steer her by ; wheel's kick, wind's song, white sail shaking, grey dawn breaking" },
+        { name: "Stanza 2 — the call of the running tide, \"a wild call and a clear call\" ; windy day, flung spray, blown spume, sea-gulls crying" },
+        { name: "Stanza 3 — the vagrant gypsy life ; the gull's way and the whale's way where the wind is like a whetted knife" },
+        { name: "Last wish — a merry yarn from a laughing fellow-rover, quiet sleep and a sweet dream when the long trick's over" },
+        { name: "Theme — love for the sea and longing for adventure and freedom" }
+      ]},
+      { name: "The Cat", children: [
+        { name: "Author — Andrew Barton Paterson ; descriptive prose" },
+        { name: "By day — the cat loafs about the house, lets people pet it, watches a mouse-hole to keep from boredom" },
+        { name: "At tea — purrs and rubs legs ; extra polite to a guest, hoping for the best food" },
+        { name: "The guest — only strokes it and says \"Poor pussy!\" ; the cat scratches the guest's leg" },
+        { name: "Family's view — \"Isn't he intelligent?\"" },
+        { name: "At night — leaves the fireside, jumps the fence to an empty shed roof, moves \"pantherlike\"" },
+        { name: "Night life — calls other cats ; an athlete, an acrobat and a grim fighter" },
+        { name: "Enemies — dogs and small boys with stones" },
+        { name: "Key idea — more gallant adventure than King Arthur's knights ever had" },
+        { name: "Attachment — when a family moves, the cat stays at the old house with the new tenants" },
+        { name: "Theme — cats are misunderstood ; independent, clever and attached to their home ground" }
+      ]},
+      { name: "The Snail", children: [
+        { name: "Poet — William Cowper ; a poem" },
+        { name: "Habit — sticks close to grass, leaf, fruit or wall" },
+        { name: "Shell — its house ; it hides inside when danger comes" },
+        { name: "Horns — shrinks back the moment they are touched" },
+        { name: "Key line — \"Himself is his own furniture\"" },
+        { name: "Self-sufficient — needs no one ; carries its whole treasure with it" },
+        { name: "Theme — a solitary, self-contented life" }
+      ]}
+    ]},
+    { name: "Grammar", cls: "che", children: [
+      { name: "Articles and Preposition", children: [
+        { name: "A — before a consonant sound (a boy, a university, a one-rupee coin)" },
+        { name: "An — before a vowel sound (an egg, an hour, an MLA)" },
+        { name: "The — something particular or already mentioned" },
+        { name: "The before — rivers, seas, mountain ranges, holy books, superlatives (the Ganga, the Gita, the best)" },
+        { name: "No article — before names of people, meals, games, languages (play cricket, speak Bengali)" },
+        { name: "Time prepositions — at (a point of time), on (days, dates), in (months, years, parts of the day)" },
+        { name: "Place prepositions — at (a point), in (inside a large area), on (a surface)" },
+        { name: "Commonly confused — between (two) / among (many) ; since (point of time) / for (period)" },
+        { name: "Fixed pairs — fond of, afraid of, good at, interested in, depend on, angry with (a person)" }
+      ]},
+      { name: "Verbs and Tenses", children: [
+        { name: "Present simple — habits, universal truths (The sun rises in the east)" },
+        { name: "Present continuous — action going on now (am/is/are + V-ing)" },
+        { name: "Present perfect — action just finished (has/have + V3) ; not used with past time words" },
+        { name: "Present perfect continuous — has/have been + V-ing + since/for" },
+        { name: "Past simple — completed past action (V2) ; with yesterday, ago, last" },
+        { name: "Past continuous — was/were + V-ing" },
+        { name: "Past perfect — the earlier of two past actions (had + V3)" },
+        { name: "Future — will/shall + V1 ; going to for a plan" },
+        { name: "Subject-verb agreement — singular subject → singular verb (He goes)" }
+      ]},
+      { name: "Phrasal Verbs", children: [
+        { name: "Meaning — verb + preposition/adverb with a new meaning" },
+        { name: "give up — leave / stop" },
+        { name: "look after — take care of" },
+        { name: "put off — postpone" },
+        { name: "carry on — continue" },
+        { name: "take after — resemble (an elder)" },
+        { name: "set out — start a journey" },
+        { name: "break out — start suddenly (war, fire, disease)" },
+        { name: "look for — search" },
+        { name: "get over — recover" }
+      ]},
+      { name: "Narration Change", children: [
+        { name: "Reporting verb present/future — tense in reported speech does not change" },
+        { name: "Reporting verb past — tense goes one step back (is → was, has → had, will → would)" },
+        { name: "Universal truth — tense does not change" },
+        { name: "Pronouns — change according to the speaker and listener" },
+        { name: "Words of nearness — now → then, today → that day, here → there, this → that, tomorrow → the next day" },
+        { name: "Assertive — said to → told + that" },
+        { name: "Interrogative — asked + if/whether (yes-no) or the WH word ; question form becomes a statement" },
+        { name: "Imperative — ordered/requested/advised + to-infinitive ; negative → not to" },
+        { name: "Optative — wished/prayed + that" },
+        { name: "Exclamatory — exclaimed with joy/sorrow + that" }
+      ]},
+      { name: "Voice Change", children: [
+        { name: "Rule — object becomes subject ; be + V3 ; by + agent" },
+        { name: "Tense forms — is done, is being done, has been done, was done, will be done" },
+        { name: "Pronoun change — I → me, he → him, they → them" },
+        { name: "Two objects — either object can become the subject" },
+        { name: "Imperative — Let + object + be + V3 (Let the door be shut)" },
+        { name: "Interrogative — Who wrote it? → By whom was it written?" },
+        { name: "Not by — known to, pleased with, surprised at, interested in" }
+      ]},
+      { name: "Transformation of Sentences", children: [
+        { name: "Simple → complex — use a clause (who, which, that, when, because, if)" },
+        { name: "Simple → compound — use and, but, or, so" },
+        { name: "Affirmative ↔ negative — use an opposite word with not (always → never)" },
+        { name: "Assertive ↔ interrogative — positive statement becomes a negative question" },
+        { name: "Degree — positive, comparative, superlative (\"No other … as … as\")" },
+        { name: "Too … to — so … that … cannot" }
+      ]},
+      { name: "Joining and Splitting", children: [
+        { name: "Joining — make one sentence from two using and, but, who, which, when, because, if, although" },
+        { name: "Participle — Having + V3 or V-ing to join" },
+        { name: "Splitting — break a long sentence into short simple sentences" },
+        { name: "Check — the meaning must not change" }
+      ]},
+      { name: "WH Questions", children: [
+        { name: "Who — person (subject)" },
+        { name: "Whom — person (object)" },
+        { name: "Whose — possession" },
+        { name: "What — thing or action" },
+        { name: "Which — choice" },
+        { name: "When / Where / Why / How — time / place / reason / manner" },
+        { name: "How much / How many — uncountable / countable quantity" },
+        { name: "Rule — WH word + auxiliary + subject + verb ; answer the underlined word" }
+      ]}
+    ]},
+    { name: "Writing", cls: "grn", children: [
+      { name: "Paragraph", children: [
+        { name: "Length — about 100–120 words, one main idea" },
+        { name: "Structure — topic sentence → supporting points → concluding sentence" },
+        { name: "Style — simple, connected sentences ; stay on the topic" }
+      ]},
+      { name: "Letter", children: [
+        { name: "Informal letter — sender's address, date, salutation (Dear …), body, ending (Yours lovingly), name" },
+        { name: "Formal letter — sender's address, date, receiver's address, subject, Sir/Madam, body, Yours faithfully, name" },
+        { name: "Body — purpose in the first lines, details, polite request or conclusion" }
+      ]},
+      { name: "Dialogue", children: [
+        { name: "Format — speakers' names with colons (Rahul : …)" },
+        { name: "Content — greeting → topic → exchange of ideas → closing" },
+        { name: "Style — short, natural lines ; correct tense" }
+      ]},
+      { name: "Report", children: [
+        { name: "Headline — short and catchy" },
+        { name: "By-line — by a Staff Reporter / Our Correspondent" },
+        { name: "Place and date — at the start of the first line" },
+        { name: "Body — what, when, where, who, why, how ; past tense, reported in third person" }
+      ]},
+      { name: "Story", children: [
+        { name: "From outline — develop all the given hints in order" },
+        { name: "Parts — beginning, middle, climax, end" },
+        { name: "Title and moral — give a suitable title ; add a moral if it fits" },
+        { name: "Tense — past tense throughout" }
+      ]},
+      { name: "Notice", children: [
+        { name: "Format — name of institution, NOTICE, date, heading" },
+        { name: "Body — what, when, where, who should attend ; short and clear" },
+        { name: "Signature — name and designation of the issuer" },
+        { name: "Box — written inside a box ; about 50 words" }
+      ]}
+    ]}
+  ]
+};
+/* ========================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = s => String(s).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const txt = s => DATA.bnDigits ? bn(s) : String(s);
+const label = (name) => {
+  const s = txt(name), i = s.indexOf(" — ");
+  return i < 0 ? esc(s) : `<span class="k">${esc(s.slice(0, i))}</span><span class="v"> — ${esc(s.slice(i + 3))}</span>`;
+};
+const branch = (n, depth, num, id) => {
+  const kids = n.children || [];
+  const tg = kids.length ? " tg" : "";
+  const lab = depth === 0
+    ? `<span class="ch${tg}"><span class="no">${DATA.latinNo ? num : bn(num)}.</span> ${esc(txt(n.name))}</span>`
+    : `<span class="tp${tg}">${label(n.name)}</span>`;
+  return `<li${id ? ` id="${id}"` : ""}>${lab}${kids.length ? `<ul>${kids.map(k => branch(k, depth + 1)).join("")}</ul>` : ""}</li>`;
+};
+document.getElementById("root").textContent = DATA.name;
+const subs = document.getElementById("subjects");
+subs.style.setProperty("--n", Math.max(1, DATA.children.length));
+subs.innerHTML = DATA.children.map((s, ci) => {
+  let auto = 0;
+  const groups = s.groups || [{ children: s.children || [] }];
+  const body = groups.map(g => {
+    const kids = g.children || [];
+    return (g.name ? `<div class="grp">${esc(g.name)}</div>` : "") +
+      (kids.length ? `<ul class="tree">${kids.map(k => { const n = k.no ?? ++auto; return branch(k, 0, n, `c${ci + 1}-${n}`); }).join("")}</ul>` : `<p class="empty">অধ্যায় শীঘ্রই যোগ হবে</p>`);
+  }).join("");
+  return `<div class="col ${esc(s.cls || "")}"><div class="subj">${esc(s.name)}</div>${body}</div>`;
+}).join("");
+
+/* click a branch to hide / show what is under it */
+subs.addEventListener("click", e => {
+  const t = e.target.closest(".tg");
+  if (t) t.parentElement.classList.toggle("shut");
+});
+const all = () => subs.querySelectorAll("li:has(>ul)");
+document.getElementById("openAll").onclick = () => all().forEach(li => li.classList.remove("shut"));
+document.getElementById("closeAll").onclick = () => all().forEach(li => li.classList.add("shut"));
+/* opened from the index with #c1-3 etc.: jump to that chapter */
+const jump = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) { t.classList.remove("shut"); t.scrollIntoView({ block: "start" }); } };
+jump(); document.fonts.ready.then(jump); addEventListener("hashchange", jump);
+const me = location.pathname.split("/").pop();
+document.querySelectorAll(".nav a").forEach(a => { if (a.getAttribute("href") === me) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>

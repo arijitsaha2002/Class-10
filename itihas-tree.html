@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ইতিহাস — পড়ার গাছ</title>
+<meta name="claude:search" content="A printable Bengali study tree for Madhyamik history (ইতিহাস), all 8 chapters with names, years and key facts as leaves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy revision chart for a Madhyamik (WBBSE Class X) student
+   IDEA: a printed syllabus tree pinned above a study desk
+   PICTURE: root, a trunk splitting into columns, numbered chapters, topics on elbow lines, and every last leaf a single fact to remember
+   COLOUR and TYPE: white paper, navy ink, one colour per column; Tiro Bangla for headings, Hind Siliguri for text
+   LAYOUT: A4 sheet, two columns that grow downward; click any branch to hide/show it for self-testing */
+@page{size:A4;margin:12mm}
+:root{color-scheme:light dark;--desk:light-dark(#e6e9ef,#191c23);
+  --paper:#fff;--ink:#1b2235;--mute:#5e677b;--line:#8b95a9;--root:#1b2235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);font:16px/1.4 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+
+/* toolbar (screen only) */
+.bar{max-width:210mm;margin:16px auto 10px;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:light-dark(#4b5466,#a3abbd);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{color:inherit;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid light-dark(#c5ccd8,#3a4150)}
+.nav a[aria-current]{background:light-dark(#1b2235,#e6e9ef);color:light-dark(#fff,#1b2235);border-color:transparent}
+.acts{display:flex;gap:6px}
+.acts button{font:inherit;font-size:13.5px;padding:4px 11px;border-radius:7px;border:1px solid light-dark(#c5ccd8,#3a4150);background:light-dark(#fff,#242833);color:light-dark(#1b2235,#e6e9ef);cursor:pointer}
+.acts .pdf{background:#1f5fbf;color:#fff;border-color:transparent;font-weight:600}
+.bar .nav+.nav{flex-basis:100%}
+.hint{max-width:210mm;margin:0 auto 10px;padding:0 12px;color:light-dark(#4b5466,#a3abbd);font-size:13.5px}
+
+.sheet{width:min(210mm,100% - 24px);margin:0 auto 32px;background:var(--paper);color:var(--ink);
+  padding:clamp(18px,4vw,14mm) clamp(12px,3.5vw,12mm);border-radius:4px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+
+/* header + root */
+.top{text-align:center}
+.kicker{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.root{display:inline-block;background:var(--root);color:#fff;font:400 clamp(26px,5vw,34px)/1.15 "Tiro Bangla",serif;padding:10px 34px;border-radius:14px}
+.trunk{width:2px;height:20px;background:var(--line);margin:0 auto}
+
+/* columns */
+.subjects{--n:2;--gap:8mm;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--gap);position:relative;padding-top:20px}
+.subjects::before{content:"";position:absolute;top:0;height:2px;background:var(--line);
+  left:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)))}
+.col{position:relative}
+.col::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line);transform:translateX(-1px)}
+.phy{--c:#1f5fbf;--cbg:#eaf1fd}
+.che{--c:#cf5c0c;--cbg:#fdf0e6}
+.grn{--c:#1d8a5a;--cbg:#e7f6ee}
+.tea{--c:#0f7c86;--cbg:#e4f5f6}
+.pur{--c:#6a3fb5;--cbg:#f1ebfb}
+.red{--c:#b0353a;--cbg:#fbeced}
+.brn{--c:#8a5a14;--cbg:#f8f0e2}
+.subj{display:block;text-align:center;background:var(--c);color:#fff;font:400 20px/1.25 "Tiro Bangla",serif;padding:8px 12px;border-radius:10px}
+.grp{margin:16px 0 0 4px;padding:0 0 3px 6px;font-weight:700;font-size:15px;color:var(--c);border-bottom:1.5px dashed color-mix(in srgb,var(--c) 50%,#fff)}
+
+/* indented tree with elbow lines */
+.tree,.tree ul{list-style:none;margin:0;padding:0 0 0 20px}
+.tree{padding-left:18px;margin-left:14px}
+.tree li{position:relative;padding:5px 0 0}
+.tree li::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:2px solid var(--c)}
+.tree li:last-child::before{bottom:auto;height:var(--mid)}
+.tree li::after{content:"";position:absolute;left:-14px;top:var(--mid);width:11px;border-top:2px solid var(--c)}
+.tree>li{--mid:22px}
+.tree>li:first-child{padding-top:12px;--mid:29px}
+.tree ul li{--mid:17px}
+.tree ul li::before,.tree ul li::after{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.tree ul ul li{--mid:14px}
+.tree li:not(:has(>ul)){break-inside:avoid}
+
+.ch{display:inline-block;max-width:100%;background:var(--cbg);border:1.5px solid var(--c);border-radius:8px;padding:4px 11px;font-weight:600;font-size:16px;line-height:22px}
+.ch .no{color:var(--c);font-weight:700}
+.tp{display:inline-block;max-width:100%;border:1px solid #d5dae4;border-radius:6px;padding:2px 8px;font-size:14.5px;line-height:20px;background:#fff;font-weight:600}
+.tree ul ul .tp{border:0;padding:1px 3px;font-size:13.5px;line-height:18px;font-weight:500}
+.tp .k{font-weight:600}
+.tp .v{font-weight:400;color:var(--mute)}
+.tree ul ul .tp:not(:has(.k)){color:#2d3548}
+.tg{cursor:pointer;user-select:none}
+.tg::after{content:" ▾";color:var(--c);font-size:.75em;font-weight:700}
+li.shut>.tg::after{content:" ▸ …"}
+li.shut>ul{display:none}
+.tree li:target>.ch{outline:3px solid var(--c);outline-offset:2px}
+.tree>li{scroll-margin-top:16px}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 0 16px}
+
+.foot{margin-top:9mm;padding-top:6px;border-top:1px dashed #cfd5df;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+
+@media(max-width:640px){
+  .subjects{grid-template-columns:minmax(0,1fr);gap:22px}
+  .subjects::before,.col::before{display:none}
+}
+@media print{
+  body{background:#fff}
+  .bar,.hint{display:none}
+  .sheet{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  .subjects{--gap:6mm;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:0 var(--gap)}
+  .subjects::before,.col::before{display:block!important}
+  .tg::after{content:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <nav class="nav" aria-label="বিষয়">
+    <a href="index.html">⌂ হোম</a>
+    <a href="bangla-tree.html">বাংলা</a>
+    <a href="english-tree.html">English</a>
+    <a href="ganit-tree.html">গণিত</a>
+    <a href="bhouto-bigyan-tree.html">ভৌত বিজ্ঞান</a>
+    <a href="jibon-bigyan-tree.html">জীবন বিজ্ঞান</a>
+    <a href="itihas-tree.html">ইতিহাস</a>
+    <a href="bhugol-tree.html">ভূগোল</a>
+  </nav>
+  <nav class="nav" aria-label="অংশ">
+    <a href="itihas-tree.html">পড়ার গাছ</a>
+    <a href="itihas-short.html">সংক্ষিপ্ত প্রশ্নোত্তর</a>
+    <a href="itihas-saq.html">২–৩ নম্বরের প্রশ্ন</a>
+    <a href="itihas-broad.html">রচনাধর্মী প্রশ্ন</a>
+  </nav>
+  <div class="acts">
+    <button type="button" id="openAll">সব খোলো</button>
+    <button type="button" id="closeAll">শুধু অধ্যায়</button>
+    <button type="button" class="pdf" onclick="print()">⤓ PDF সেভ করো</button>
+  </div>
+</div>
+<p class="hint">রিভিশনের নিয়ম: যেকোনো শাখায় ক্লিক করলে তার ভেতরের পয়েন্ট লুকোবে — আগে নিজে মনে করো, তারপর আবার ক্লিক করে মিলিয়ে নাও। শেষ পাতাগুলো (leaf) এক-একটি মনে রাখার মতো তথ্য।</p>
+<main class="sheet">
+  <header class="top">
+    <p class="kicker">মাধ্যমিক (WBBSE) · দশম শ্রেণি</p>
+    <div class="root" id="root"></div>
+    <div class="trunk"></div>
+  </header>
+  <section class="subjects" id="subjects"></section>
+  <footer class="foot"><span>নাম: ______________________</span><span>তারিখ: ____________</span></footer>
+</main>
+<script>
+{
+/* ===== এখানে বিষয়বস্তু লেখা হবে (content goes here) =====
+   প্রতিটি কলামে children (অথবা groups → children)-এর ভেতরে অধ্যায়, অধ্যায়ের children-এ টপিক।
+   no: পাঠ্যবইয়ের অধ্যায় নম্বর (না দিলে নিজে থেকে ১, ২, ৩…)।
+   শেষ পাতায় "বিষয় — তথ্য" লিখলে বিষয়টি গাঢ় আর তথ্যটি হালকা রঙে দেখাবে। */
+const DATA = {
+  name: "ইতিহাস",
+  bnDigits: true,
+  children: [
+    { name: "উনিশ শতক", cls: "red", children: [
+      { no: 1, name: "ইতিহাসের ধারণা", children: [
+        { name: "নতুন সামাজিক ইতিহাস", children: [
+          { name: "মূল কথা — রাজা-যুদ্ধ নয়, সাধারণ মানুষের জীবনের ইতিহাস" },
+          { name: "আনাল গোষ্ঠী — ফ্রান্স ; মার্ক ব্লখ ও লুসিয়েন ফেভর (1929)" },
+          { name: "নিম্নবর্গের ইতিহাস — রণজিৎ গুহ ; ‘সাবলটার্ন স্টাডিজ’" }
+        ]},
+        { name: "বিষয়ভিত্তিক ইতিহাস", children: [
+          { name: "খেলার ইতিহাস — মোহনবাগানের IFA শিল্ড জয় (1911) ইস্ট ইয়র্কশায়ার রেজিমেন্টকে হারিয়ে" },
+          { name: "খাদ্যাভ্যাসের ইতিহাস — কে. টি. আচায়া ‘ইন্ডিয়ান ফুড: এ হিস্টোরিক্যাল কম্প্যানিয়ন’" },
+          { name: "পোশাক-পরিচ্ছদের ইতিহাস — জ্ঞানদানন্দিনী দেবী বাঙালি মেয়েদের কুঁচি দিয়ে শাড়ি পরার নতুন রীতি চালু করেন" },
+          { name: "শিল্পচর্চার ইতিহাস — সংগীত, নৃত্য, নাট্য, চিত্রকলা" },
+          { name: "পরিবহণ-যোগাযোগের ইতিহাস — প্রথম রেল (1853) বোম্বাই–থানে" },
+          { name: "দৃশ্যশিল্পের ইতিহাস — চিত্রকলা, আলোকচিত্র, চলচ্চিত্র (দাদাসাহেব ফালকের ‘রাজা হরিশচন্দ্র’, 1913)" },
+          { name: "স্থানীয় ইতিহাস — নিজের গ্রাম বা শহরের ইতিহাস" },
+          { name: "শহরের ইতিহাস — কলকাতা (হরিসাধন মুখোপাধ্যায় ‘কলিকাতা সেকালের ও একালের’)" },
+          { name: "সামরিক ইতিহাস — যুদ্ধ, অস্ত্র ও সেনাবাহিনীর ইতিহাস" },
+          { name: "পরিবেশের ইতিহাস — চিপকো আন্দোলন, নর্মদা বাঁচাও আন্দোলন" },
+          { name: "বিজ্ঞান-প্রযুক্তি ও চিকিৎসাবিদ্যার ইতিহাস — আবিষ্কার ও প্রতিষ্ঠানের ইতিহাস" },
+          { name: "নারী ইতিহাস — সমাজে নারীর ভূমিকা ও অধিকারের ইতিহাস" }
+        ]},
+        { name: "ইতিহাসের উপাদান", children: [
+          { name: "সরকারি নথিপত্র — পুলিশ, গোয়েন্দা ও সরকারি রিপোর্ট ; সরকারি দৃষ্টিভঙ্গি থাকে" },
+          { name: "আত্মজীবনী ও স্মৃতিকথা — ‘জীবনস্মৃতি’ (রবীন্দ্রনাথ ঠাকুর), ‘জীবনের ঝরাপাতা’ (সরলাদেবী চৌধুরানী), ‘সত্তর বৎসর’ (বিপিনচন্দ্র পাল)" },
+          { name: "চিঠিপত্র — জওহরলাল নেহরুর ‘লেটার্স ফ্রম এ ফাদার টু হিজ ডটার’" },
+          { name: "সংবাদপত্র ও সাময়িকপত্র — সমকালীন সমাজ ও জনমত বোঝা যায়" },
+          { name: "আলোকচিত্র — সমকালীন জীবনের দৃশ্যমান প্রমাণ" },
+          { name: "ইন্টারনেট — সহজলভ্য, কিন্তু তথ্যের সত্যতা যাচাই করতে হয়" }
+        ]}
+      ]},
+      { no: 2, name: "সংস্কার: বৈশিষ্ট্য ও পর্যালোচনা", children: [
+        { name: "সাময়িকপত্র ও সংবাদপত্র", children: [
+          { name: "বামাবোধিনী পত্রিকা (1863) — উমেশচন্দ্র দত্ত ; নারীশিক্ষা ও নারীকল্যাণ" },
+          { name: "হিন্দু প্যাট্রিয়ট (1853) — হরিশচন্দ্র মুখোপাধ্যায় ; নীলচাষিদের দুর্দশা তুলে ধরে" },
+          { name: "গ্রামবার্তা প্রকাশিকা (1863) — হরিনাথ মজুমদার (কাঙাল হরিনাথ), কুমারখালি ; কৃষক শোষণের কথা" },
+          { name: "বঙ্গদর্শন (1872) — বঙ্কিমচন্দ্র চট্টোপাধ্যায়" },
+          { name: "তত্ত্ববোধিনী পত্রিকা (1843) — ব্রাহ্মসমাজের মুখপত্র ; সম্পাদক অক্ষয়কুমার দত্ত" }
+        ]},
+        { name: "সাহিত্যে সমাজের প্রতিফলন", children: [
+          { name: "হুতোম প্যাঁচার নকশা (1862) — কালীপ্রসন্ন সিংহ ; কলকাতার বাবু সংস্কৃতির ব্যঙ্গ" },
+          { name: "নীলদর্পণ (1860) — দীনবন্ধু মিত্র ; নীলকরদের অত্যাচার" },
+          { name: "নীলদর্পণের ইংরেজি অনুবাদ — মাইকেল মধুসূদন দত্ত ; প্রকাশক রেভারেন্ড জেমস লং কারাদণ্ড পান" }
+        ]},
+        { name: "শিক্ষা সংস্কার", children: [
+          { name: "প্রাচ্যবাদী — উইলসন, প্রিন্সেপ (দেশীয় শিক্ষার পক্ষে)" },
+          { name: "পাশ্চাত্যবাদী — মেকলে, রামমোহন রায় (ইংরেজি শিক্ষার পক্ষে)" },
+          { name: "মেকলে মিনিট (1835) — ইংরেজি শিক্ষার জয় ; চুঁইয়ে পড়া নীতি" },
+          { name: "উডের ডেসপ্যাচ (1854) — ‘ভারতের শিক্ষার ম্যাগনাকার্টা’" },
+          { name: "বিশ্ববিদ্যালয় (1857) — কলকাতা, বোম্বাই, মাদ্রাজ" },
+          { name: "হিন্দু কলেজ (1817) — ডেভিড হেয়ার প্রমুখের উদ্যোগে ; পরে প্রেসিডেন্সি কলেজ (1855)" },
+          { name: "কলকাতা মেডিক্যাল কলেজ (1835) — মধুসূদন গুপ্ত প্রথম শব ব্যবচ্ছেদ করেন (1836)" },
+          { name: "বেথুন স্কুল (1849) — ড্রিঙ্কওয়াটার বেথুন ; নারীশিক্ষা" },
+          { name: "শ্রীরামপুর ত্রয়ী — উইলিয়াম কেরি, মার্শম্যান, ওয়ার্ড (শ্রীরামপুর মিশন, 1800)" },
+          { name: "বিদ্যাসাগর ও শিক্ষা — ‘বর্ণপরিচয়’ ; বহু বালিকা বিদ্যালয় ; মেট্রোপলিটান ইনস্টিটিউশন" }
+        ]},
+        { name: "সমাজ সংস্কার", children: [
+          { name: "রামমোহন রায় — সতীদাহ বিরোধী আন্দোলন ; আত্মীয় সভা (1815)" },
+          { name: "সতীদাহ নিষিদ্ধ (1829) — লর্ড উইলিয়াম বেন্টিঙ্ক, ১৭ নং রেগুলেশন" },
+          { name: "বিদ্যাসাগর — বিধবাবিবাহ আইন (1856, লর্ড ক্যানিং) ; বাল্যবিবাহ ও বহুবিবাহের বিরোধিতা" },
+          { name: "ডিরোজিও ও ইয়ং বেঙ্গল — হিন্দু কলেজের শিক্ষক ; যুক্তিবাদ ; অ্যাকাডেমিক অ্যাসোসিয়েশন" },
+          { name: "তিন আইন (1872) — কেশবচন্দ্র সেনের উদ্যোগে ; বাল্যবিবাহ ও বহুবিবাহ নিষিদ্ধ, অসবর্ণ বিবাহ স্বীকৃত" }
+        ]},
+        { name: "ধর্ম সংস্কার", children: [
+          { name: "ব্রাহ্মসভা (1828) — রামমোহন রায় ; একেশ্বরবাদ ও মূর্তিপূজার বিরোধিতা" },
+          { name: "দেবেন্দ্রনাথ ঠাকুর — ব্রাহ্মসমাজকে সংগঠিত করেন (আদি ব্রাহ্মসমাজ)" },
+          { name: "কেশবচন্দ্র সেন — ভারতবর্ষীয় ব্রাহ্মসমাজ (1866)" },
+          { name: "সাধারণ ব্রাহ্মসমাজ (1878) — শিবনাথ শাস্ত্রী, আনন্দমোহন বসু প্রমুখ" },
+          { name: "শ্রীরামকৃষ্ণ — সর্বধর্মসমন্বয় ; ‘যত মত তত পথ’" },
+          { name: "স্বামী বিবেকানন্দ — নব্য বেদান্ত ; শিকাগো ধর্মমহাসভা (1893) ; রামকৃষ্ণ মিশন (1897)" },
+          { name: "বিবেকানন্দের বাণী — ‘জীবে প্রেম করে যেই জন সেই জন সেবিছে ঈশ্বর’" }
+        ]},
+        { name: "বাংলার নবজাগরণ বিতর্ক", children: [
+          { name: "পক্ষে — সুশোভন সরকার ইতালির রেনেসাঁসের সঙ্গে তুলনা করেছেন" },
+          { name: "বিপক্ষে — অশোক মিত্র ‘তথাকথিত নবজাগরণ’ বলেছেন" },
+          { name: "সীমাবদ্ধতা — শহরকেন্দ্রিক, উচ্চবর্ণ ও শিক্ষিত শ্রেণিতে সীমিত, কৃষক ও মুসলিম সমাজ বিচ্ছিন্ন" }
+        ]}
+      ]},
+      { no: 3, name: "প্রতিরোধ ও বিদ্রোহ: বৈশিষ্ট্য ও বিশ্লেষণ", children: [
+        { name: "ঔপনিবেশিক অরণ্য আইন", children: [
+          { name: "প্রথম অরণ্য আইন — 1865" },
+          { name: "1878-এর আইন — বনকে সংরক্ষিত, সুরক্ষিত ও অশ্রেণিভুক্ত — তিন ভাগে ভাগ" },
+          { name: "ফল — অরণ্যের উপর আদিবাসীদের চিরাচরিত অধিকার কেড়ে নেওয়া ; বিদ্রোহের কারণ" }
+        ]},
+        { name: "চুয়াড় বিদ্রোহ (1798–99)", children: [
+          { name: "অঞ্চল — জঙ্গলমহল (মেদিনীপুর, বাঁকুড়া)" },
+          { name: "নেতা — দুর্জন সিং, গোবর্ধন দিকপতি, রানি শিরোমণি" },
+          { name: "কারণ — পাইকদের নিষ্কর জমি (পাইকান জমি) কেড়ে নেওয়া, খাজনা বৃদ্ধি" }
+        ]},
+        { name: "কোল বিদ্রোহ (1831–32)", children: [
+          { name: "অঞ্চল — ছোটনাগপুর" },
+          { name: "নেতা — বুদ্ধু ভগত, জোয়া ভগত, বিন্দরাই মানকি, সিংরাই" },
+          { name: "কারণ — বহিরাগত মহাজন-জমিদার (দিকু)-দের শোষণ, জমি দখল" },
+          { name: "ফল — দক্ষিণ-পশ্চিম সীমান্ত এজেন্সি গঠন" }
+        ]},
+        { name: "সাঁওতাল বিদ্রোহ / হুল (1855–56)", children: [
+          { name: "অঞ্চল — দামিন-ই-কোহ (রাজমহল পাহাড়)" },
+          { name: "নেতা — সিধু ও কানহু (সঙ্গে চাঁদ, ভৈরব)" },
+          { name: "কারণ — দিকু মহাজন-জমিদারদের শোষণ, খাজনা বৃদ্ধি, রেলপথ নির্মাণে শোষণ" },
+          { name: "ফল — সাঁওতাল পরগনা জেলা গঠন" }
+        ]},
+        { name: "মুন্ডা বিদ্রোহ / উলগুলান (1899–1900)", children: [
+          { name: "নেতা — বিরসা মুন্ডা (‘ধরতি আবা’)" },
+          { name: "কারণ — খুৎকাঠি প্রথা (জমির যৌথ মালিকানা) ভেঙে দেওয়া, বেগার খাটানো" },
+          { name: "ফল — ছোটনাগপুর প্রজাস্বত্ব আইন (1908), বেগার প্রথা নিষিদ্ধ" }
+        ]},
+        { name: "ভিল বিদ্রোহ — খান্দেশ অঞ্চল ; নেতা সেওয়ারাম" },
+        { name: "রংপুর বিদ্রোহ (1783) — নেতা নুরুলউদ্দিন ; ইজারাদার দেবী সিংহের অত্যাচার" },
+        { name: "সন্ন্যাসী ও ফকির বিদ্রোহ", children: [
+          { name: "নেতা — মজনু শাহ, ভবানী পাঠক, দেবী চৌধুরানী, মুসা শাহ" },
+          { name: "কারণ — তীর্থকর আরোপ, ছিয়াত্তরের মন্বন্তর (1770)" },
+          { name: "সাহিত্যে — বঙ্কিমচন্দ্রের ‘আনন্দমঠ’" }
+        ]},
+        { name: "ওয়াহাবি আন্দোলন", children: [
+          { name: "প্রবর্তক — সৈয়দ আহমদ ব্রেলভি (ভারতে)" },
+          { name: "বাংলায় — তিতুমির (মির নিশার আলি) ; বারাসাত বিদ্রোহ" },
+          { name: "বাঁশের কেল্লা (1831) — নারকেলবেড়িয়া" }
+        ]},
+        { name: "ফরাজি আন্দোলন", children: [
+          { name: "প্রতিষ্ঠাতা — হাজি শরিয়তউল্লাহ (ফরিদপুর)" },
+          { name: "দুদু মিঁয়া — ‘জমি আল্লাহর দান, খাজনা আদায় অন্যায়’" }
+        ]},
+        { name: "নীল বিদ্রোহ (1859–60)", children: [
+          { name: "কারণ — দাদন প্রথা ও নীলকরদের অত্যাচার" },
+          { name: "নেতা — দিগম্বর বিশ্বাস ও বিষ্ণুচরণ বিশ্বাস (নদিয়ার চৌগাছা)" },
+          { name: "ফল — নীল কমিশন (1860)" },
+          { name: "সমর্থন — হরিশচন্দ্র মুখোপাধ্যায় (হিন্দু প্যাট্রিয়ট), দীনবন্ধু মিত্র (নীলদর্পণ)" }
+        ]}
+      ]},
+      { no: 4, name: "সংঘবদ্ধতার গোড়ার কথা: বৈশিষ্ট্য ও পর্যালোচনা", children: [
+        { name: "মহাবিদ্রোহ (1857)", children: [
+          { name: "সূচনা — ব্যারাকপুরে মঙ্গল পান্ডে (29 মার্চ 1857) ; মিরাটে বিদ্রোহ (10 মে 1857)" },
+          { name: "প্রত্যক্ষ কারণ — এনফিল্ড রাইফেলের চর্বি মাখানো টোটা" },
+          { name: "অন্যান্য কারণ — ডালহৌসির স্বত্ববিলোপ নীতি, অযোধ্যা দখল (1856), অর্থনৈতিক শোষণ, সেনাবাহিনীতে বৈষম্য" },
+          { name: "দিল্লি — বাহাদুর শাহ জাফর" },
+          { name: "কানপুর — নানাসাহেব ও তাঁতিয়া টোপি" },
+          { name: "ঝাঁসি — রানি লক্ষ্মীবাঈ" },
+          { name: "লখনউ — বেগম হজরত মহল" },
+          { name: "বিহার — কুনওয়ার সিং" },
+          { name: "সিপাহি বিদ্রোহ মত — স্যার জন সিলি, রমেশচন্দ্র মজুমদার" },
+          { name: "প্রথম স্বাধীনতা যুদ্ধ মত — বিনায়ক দামোদর সাভারকর" },
+          { name: "শিক্ষিত বাঙালি — বিদ্রোহ সমর্থন করেননি" },
+          { name: "মহারানির ঘোষণাপত্র (1 নভেম্বর 1858) — কোম্পানির শাসনের অবসান ; ভারত সরাসরি ব্রিটিশ রাজের অধীনে ; স্বত্ববিলোপ নীতি বাতিল" }
+        ]},
+        { name: "সভাসমিতি", children: [
+          { name: "বঙ্গভাষা প্রকাশিকা সভা (1836) — প্রথম রাজনৈতিক সভা" },
+          { name: "জমিদার সভা (1838) — দ্বারকানাথ ঠাকুর, রাধাকান্ত দেব ; জমিদারদের স্বার্থ" },
+          { name: "ব্রিটিশ ইন্ডিয়ান অ্যাসোসিয়েশন (1851) — সভাপতি রাধাকান্ত দেব" },
+          { name: "হিন্দুমেলা (1867) — নবগোপাল মিত্র ; দেশাত্মবোধ ও স্বদেশি ভাবনা" },
+          { name: "ভারত সভা (1876) — সুরেন্দ্রনাথ বন্দ্যোপাধ্যায় ও আনন্দমোহন বসু ; মধ্যবিত্তের সংগঠন" },
+          { name: "ভারত সভার কাজ — সিভিল সার্ভিস পরীক্ষার বয়স কমানোর প্রতিবাদ, দেশীয় সংবাদপত্র আইনের বিরোধিতা, ইলবার্ট বিল সমর্থন" },
+          { name: "জাতীয় কংগ্রেস (1885) — A. O. হিউম ; প্রথম সভাপতি উমেশচন্দ্র বন্দ্যোপাধ্যায় ; বোম্বাই" }
+        ]},
+        { name: "সাহিত্য ও চিত্রে জাতীয়তাবাদ", children: [
+          { name: "আনন্দমঠ (1882) — বঙ্কিমচন্দ্র ; ‘বন্দে মাতরম’ গান" },
+          { name: "বর্তমান ভারত — স্বামী বিবেকানন্দ ; শূদ্র জাগরণের ভবিষ্যদ্বাণী" },
+          { name: "গোরা (1910) — রবীন্দ্রনাথ ঠাকুর ; উদার মানবতাবাদী জাতীয়তা" },
+          { name: "ভারতমাতা (1905) — অবনীন্দ্রনাথ ঠাকুর ; স্বদেশি আন্দোলনের প্রেরণা" },
+          { name: "ব্যঙ্গচিত্র — গগনেন্দ্রনাথ ঠাকুর (‘অদ্ভুত লোক’, ‘বিরূপ বজ্র’, ‘নব হুল্লোড়’)" },
+          { name: "দেশীয় সংবাদপত্র আইন (1878) — লর্ড লিটন ; দেশীয় ভাষার সংবাদপত্রের স্বাধীনতা হরণ" }
+        ]}
+      ]},
+      { no: 5, name: "বিকল্প চিন্তা ও উদ্যোগ: বৈশিষ্ট্য ও পর্যালোচনা", children: [
+        { name: "ছাপাখানা", children: [
+          { name: "হ্যালহেডের বাংলা ব্যাকরণ (1778) — প্রথম বাংলা হরফে ছাপা বই ; হুগলি" },
+          { name: "বাংলা হরফ — চার্লস উইলকিন্স ও পঞ্চানন কর্মকার" },
+          { name: "শ্রীরামপুর মিশন প্রেস (1800) — উইলিয়াম কেরি ; বহু ভাষায় বই ও বাইবেল" },
+          { name: "গঙ্গাকিশোর ভট্টাচার্য — প্রথম বাঙালি প্রকাশক ও পুস্তক বিক্রেতা" },
+          { name: "বটতলার প্রকাশনা — সস্তা বই, পঞ্জিকা, পাঁচালি ; সাধারণ মানুষের পাঠ" },
+          { name: "সংস্কৃত প্রেস (1847) — বিদ্যাসাগর ও মদনমোহন তর্কালঙ্কার ; পাঠ্যপুস্তক" },
+          { name: "ইউ. রায় অ্যান্ড সন্স — উপেন্দ্রকিশোর রায়চৌধুরী ; হাফটোন ব্লক ; ‘সন্দেশ’ পত্রিকা (1913)" }
+        ]},
+        { name: "বিজ্ঞান ও কারিগরি শিক্ষা", children: [
+          { name: "IACS (1876) — মহেন্দ্রলাল সরকার ; এখানে সি. ভি. রমন ‘রমন এফেক্ট’ আবিষ্কার করেন" },
+          { name: "বসু বিজ্ঞান মন্দির (1917) — আচার্য জগদীশচন্দ্র বসু ; উদ্ভিদের প্রাণ, ক্রেস্কোগ্রাফ" },
+          { name: "বেঙ্গল কেমিক্যালস (1901) — আচার্য প্রফুল্লচন্দ্র রায় ; দেশীয় রাসায়নিক শিল্প" },
+          { name: "জাতীয় শিক্ষা পরিষদ (1906) — স্বদেশি আন্দোলনের সময়" },
+          { name: "বেঙ্গল টেকনিক্যাল ইনস্টিটিউট (1906) — তারকনাথ পালিত ; পরে যাদবপুর বিশ্ববিদ্যালয় (1955)" }
+        ]},
+        { name: "রবীন্দ্রনাথের শিক্ষাভাবনা", children: [
+          { name: "মূল কথা — প্রকৃতির মাঝে আনন্দের সঙ্গে শিক্ষা ; মুখস্থবিদ্যার বিরোধিতা" },
+          { name: "ব্রহ্মচর্যাশ্রম (1901) — শান্তিনিকেতন" },
+          { name: "বিশ্বভারতী (1921) — প্রাচ্য ও পাশ্চাত্যের মিলনক্ষেত্র" },
+          { name: "শ্রীনিকেতন (1922) — পল্লি পুনর্গঠন, কৃষি ও কারিগরি শিক্ষা" }
+        ]}
+      ]}
+    ]},
+    { name: "বিশ শতক", cls: "brn", children: [
+      { no: 6, name: "বিশ শতকের ভারতে কৃষক, শ্রমিক ও বামপন্থী আন্দোলন", children: [
+        { name: "কৃষক আন্দোলন", children: [
+          { name: "চম্পারণ সত্যাগ্রহ (1917) — বিহার ; নীলচাষের তিনকাঠিয়া প্রথার বিরুদ্ধে ; গান্ধীজির প্রথম সত্যাগ্রহ" },
+          { name: "খেড়া সত্যাগ্রহ (1918) — গুজরাট ; ফসলহানিতে খাজনা মকুবের দাবি" },
+          { name: "অযোধ্যা কিষান সভা (1920) — বাবা রামচন্দ্র" },
+          { name: "একা আন্দোলন (1921–22) — অযোধ্যা ; মাদারি পাসি" },
+          { name: "মোপলা বিদ্রোহ (1921) — মালাবার (কেরল)" },
+          { name: "বারদৌলি সত্যাগ্রহ (1928) — গুজরাট ; খাজনা বৃদ্ধির প্রতিবাদ ; বল্লভভাই প্যাটেল ‘সর্দার’ উপাধি পান" },
+          { name: "আইন অমান্যে কৃষক — খাজনা ও চৌকিদারি কর বন্ধ" },
+          { name: "সর্বভারতীয় কিষান সভা (1936) — লখনউ ; সভাপতি স্বামী সহজানন্দ সরস্বতী" },
+          { name: "তেভাগা আন্দোলন (1946–47) — বাংলা ; বর্গাদারের ফসলের ⅔ ভাগের দাবি ; ফ্লাউড কমিশনের সুপারিশ" },
+          { name: "তেলেঙ্গানা আন্দোলন (1946–51) — হায়দরাবাদের নিজাম ও জমিদারদের বিরুদ্ধে ; কমিউনিস্ট নেতৃত্ব" }
+        ]},
+        { name: "শ্রমিক আন্দোলন", children: [
+          { name: "স্বদেশি যুগে — ছাপাখানা, রেল ও পাটকলে ধর্মঘট" },
+          { name: "AITUC (1920) — নিখিল ভারত ট্রেড ইউনিয়ন কংগ্রেস ; প্রথম সভাপতি লালা লাজপত রায় ; এন. এম. যোশী" },
+          { name: "অসহযোগ ও আইন অমান্যে — শ্রমিক ধর্মঘট ও হরতাল" },
+          { name: "মিরাট ষড়যন্ত্র মামলা (1929) — শ্রমিক ও কমিউনিস্ট নেতারা গ্রেপ্তার (মুজফ্‌ফর আহমেদ, এস. এ. ডাঙ্গে, ফিলিপ স্প্র্যাট)" }
+        ]},
+        { name: "বামপন্থী আন্দোলন", children: [
+          { name: "ভারতের কমিউনিস্ট পার্টি — তাসখন্দে (1920, মানবেন্দ্রনাথ রায়) ; ভারতে কানপুরে (1925)" },
+          { name: "ওয়ার্কার্স অ্যান্ড পেজেন্টস পার্টি — বাংলায় কাজী নজরুল ইসলাম, মুজফ্‌ফর আহমেদ ; ‘লাঙল’ পত্রিকা" },
+          { name: "কংগ্রেস সমাজতন্ত্রী দল (1934) — জয়প্রকাশ নারায়ণ, আচার্য নরেন্দ্র দেব" },
+          { name: "ফরওয়ার্ড ব্লক (1939) — সুভাষচন্দ্র বসু" }
+        ]}
+      ]},
+      { no: 7, name: "বিশ শতকের ভারতে নারী, ছাত্র ও প্রান্তিক জনগোষ্ঠীর আন্দোলন", children: [
+        { name: "নারী আন্দোলন", children: [
+          { name: "বঙ্গভঙ্গ বিরোধী আন্দোলনে — অরন্ধন দিবস (16 অক্টোবর 1905), বিলাতি দ্রব্য বর্জন" },
+          { name: "সরলাদেবী চৌধুরানী — বীরাষ্টমী ও প্রতাপাদিত্য উৎসব ; লক্ষ্মীর ভাণ্ডার" },
+          { name: "অসহযোগে — বাসন্তী দেবী, ঊর্মিলা দেবী, সুনীতি দেবী গ্রেপ্তার (1921) ; নারী কর্মমন্দির" },
+          { name: "আইন অমান্যে — সরোজিনী নাইডু (ধরসানা লবণ সত্যাগ্রহ)" },
+          { name: "ভারত ছাড়োয় — মাতঙ্গিনী হাজরা (‘গান্ধীবুড়ি’, তমলুক থানা দখলে শহিদ)" },
+          { name: "অরুণা আসফ আলি — ভারত ছাড়ো আন্দোলনে বোম্বাইয়ে জাতীয় পতাকা তোলেন" },
+          { name: "উষা মেহতা — গোপন বেতার কেন্দ্র ‘কংগ্রেস রেডিও’" },
+          { name: "প্রীতিলতা ওয়াদ্দেদার — পাহাড়তলি ইউরোপীয় ক্লাব আক্রমণ (1932)" },
+          { name: "কল্পনা দত্ত — চট্টগ্রাম বিপ্লবী দল" },
+          { name: "বীণা দাস — সমাবর্তনে গভর্নর স্ট্যানলি জ্যাকসনকে গুলি (1932)" },
+          { name: "শান্তি ঘোষ ও সুনীতি চৌধুরী — কুমিল্লার জেলাশাসক স্টিভেন্স হত্যা (1931)" },
+          { name: "ঝাঁসির রানি বাহিনী — আজাদ হিন্দ ফৌজ ; ক্যাপ্টেন লক্ষ্মী স্বামীনাথন" }
+        ]},
+        { name: "ছাত্র আন্দোলন", children: [
+          { name: "কার্লাইল সার্কুলার (1905) — ছাত্রদের রাজনীতিতে যোগ নিষিদ্ধ" },
+          { name: "অ্যান্টি-সার্কুলার সোসাইটি — শচীন্দ্রপ্রসাদ বসু" },
+          { name: "অসহযোগে — স্কুল-কলেজ বর্জন ; জাতীয় বিদ্যালয়ে ভর্তি" },
+          { name: "চট্টগ্রাম অস্ত্রাগার লুণ্ঠন (18 এপ্রিল 1930) — মাস্টারদা সূর্য সেন ; জালালাবাদ পাহাড়ের যুদ্ধ" },
+          { name: "অলিন্দ যুদ্ধ (8 ডিসেম্বর 1930) — বিনয়-বাদল-দীনেশ ; রাইটার্স বিল্ডিং অভিযান ; বেঙ্গল ভলান্টিয়ার্স" },
+          { name: "রশিদ আলি দিবস (ফেব্রুয়ারি 1946) — আজাদ হিন্দ ফৌজের রশিদ আলির কারাদণ্ডের প্রতিবাদ" }
+        ]},
+        { name: "দলিত আন্দোলন", children: [
+          { name: "জ্যোতিবা ফুলে — সত্যশোধক সমাজ (1873, মহারাষ্ট্র)" },
+          { name: "বি. আর. আম্বেদকর — বহিষ্কৃত হিতকারিণী সভা (1924)" },
+          { name: "মাহাদ সত্যাগ্রহ (1927) — চৌদার পুকুরের জল ব্যবহারের অধিকার" },
+          { name: "কালারাম মন্দির সত্যাগ্রহ (1930) — নাসিক ; মন্দিরে প্রবেশের অধিকার" },
+          { name: "সাম্প্রদায়িক বাঁটোয়ারা (1932) — র‍্যামসে ম্যাকডোনাল্ড ; দলিতদের পৃথক নির্বাচন" },
+          { name: "পুনা চুক্তি (1932) — গান্ধীজি ও আম্বেদকর ; পৃথক নির্বাচন বাতিল, সংরক্ষিত আসন বৃদ্ধি" },
+          { name: "গান্ধীজি — ‘হরিজন’ নাম ; হরিজন সেবক সংঘ (1932)" },
+          { name: "নমঃশূদ্র আন্দোলন — বাংলা ; মতুয়া ধর্ম (হরিচাঁদ ঠাকুর, গুরুচাঁদ ঠাকুর)" }
+        ]}
+      ]},
+      { no: 8, name: "উত্তর-ঔপনিবেশিক ভারত: বিশ শতকের দ্বিতীয় পর্ব (1947–1964)", children: [
+        { name: "দেশীয় রাজ্যের ভারতভুক্তি", children: [
+          { name: "দায়িত্বে — সর্দার বল্লভভাই প্যাটেল ও ভি. পি. মেনন" },
+          { name: "দলিল — ভারতভুক্তির দলিল (Instrument of Accession)" },
+          { name: "জুনাগড় — গণভোটে ভারতভুক্ত (1948)" },
+          { name: "হায়দরাবাদ — নিজামের অনিচ্ছা ; সামরিক অভিযান ‘অপারেশন পোলো’ (1948)" },
+          { name: "কাশ্মীর — রাজা হরি সিং ; পাক হানাদার আক্রমণের পর ভারতভুক্তি (26 অক্টোবর 1947)" },
+          { name: "ফরাসি উপনিবেশ — চন্দননগর ও পন্ডিচেরি ভারতে যুক্ত" },
+          { name: "পর্তুগিজ উপনিবেশ — গোয়া, দমন, দিউ (1961, সামরিক অভিযান)" }
+        ]},
+        { name: "দেশভাগ ও উদ্বাস্তু সমস্যা", children: [
+          { name: "উদ্বাস্তু — পূর্ব ও পশ্চিম পাকিস্তান থেকে বাংলা ও পাঞ্জাবে আগমন" },
+          { name: "নেহরু-লিয়াকত চুক্তি (1950) — দুই দেশের সংখ্যালঘুদের নিরাপত্তা" },
+          { name: "চলচ্চিত্রে — ঋত্বিক ঘটকের ‘মেঘে ঢাকা তারা’, ‘কোমল গান্ধার’, ‘সুবর্ণরেখা’" },
+          { name: "সাহিত্যে — খুশবন্ত সিং-এর ‘ট্রেন টু পাকিস্তান’" }
+        ]},
+        { name: "ভাষাভিত্তিক রাজ্য পুনর্গঠন", children: [
+          { name: "ধর কমিশন ও JVP কমিটি (1948) — প্রথমে ভাষাভিত্তিক রাজ্যের বিরোধিতা" },
+          { name: "পট্টি শ্রীরামালু — অনশনে মৃত্যু (1952)" },
+          { name: "অন্ধ্রপ্রদেশ (1953) — প্রথম ভাষাভিত্তিক রাজ্য" },
+          { name: "রাজ্য পুনর্গঠন কমিশন (1953) — ফজল আলি, কে. এম. পানিক্কর, হৃদয়নাথ কুঞ্জরু" },
+          { name: "রাজ্য পুনর্গঠন আইন (1956) — 14টি রাজ্য ও 6টি কেন্দ্রশাসিত অঞ্চল" },
+          { name: "বোম্বাই ভাগ (1960) — মহারাষ্ট্র ও গুজরাট" }
+        ]}
+      ]}
+    ]}
+  ]
+};
+/* ========================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = s => String(s).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const txt = s => DATA.bnDigits ? bn(s) : String(s);
+const label = (name) => {
+  const s = txt(name), i = s.indexOf(" — ");
+  return i < 0 ? esc(s) : `<span class="k">${esc(s.slice(0, i))}</span><span class="v"> — ${esc(s.slice(i + 3))}</span>`;
+};
+const branch = (n, depth, num, id) => {
+  const kids = n.children || [];
+  const tg = kids.length ? " tg" : "";
+  const lab = depth === 0
+    ? `<span class="ch${tg}"><span class="no">${DATA.latinNo ? num : bn(num)}.</span> ${esc(txt(n.name))}</span>`
+    : `<span class="tp${tg}">${label(n.name)}</span>`;
+  return `<li${id ? ` id="${id}"` : ""}>${lab}${kids.length ? `<ul>${kids.map(k => branch(k, depth + 1)).join("")}</ul>` : ""}</li>`;
+};
+document.getElementById("root").textContent = DATA.name;
+const subs = document.getElementById("subjects");
+subs.style.setProperty("--n", Math.max(1, DATA.children.length));
+subs.innerHTML = DATA.children.map((s, ci) => {
+  let auto = 0;
+  const groups = s.groups || [{ children: s.children || [] }];
+  const body = groups.map(g => {
+    const kids = g.children || [];
+    return (g.name ? `<div class="grp">${esc(g.name)}</div>` : "") +
+      (kids.length ? `<ul class="tree">${kids.map(k => { const n = k.no ?? ++auto; return branch(k, 0, n, `c${ci + 1}-${n}`); }).join("")}</ul>` : `<p class="empty">অধ্যায় শীঘ্রই যোগ হবে</p>`);
+  }).join("");
+  return `<div class="col ${esc(s.cls || "")}"><div class="subj">${esc(s.name)}</div>${body}</div>`;
+}).join("");
+
+/* click a branch to hide / show what is under it */
+subs.addEventListener("click", e => {
+  const t = e.target.closest(".tg");
+  if (t) t.parentElement.classList.toggle("shut");
+});
+const all = () => subs.querySelectorAll("li:has(>ul)");
+document.getElementById("openAll").onclick = () => all().forEach(li => li.classList.remove("shut"));
+document.getElementById("closeAll").onclick = () => all().forEach(li => li.classList.add("shut"));
+/* opened from the index with #c1-3 etc.: jump to that chapter */
+const jump = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) { t.classList.remove("shut"); t.scrollIntoView({ block: "start" }); } };
+jump(); document.fonts.ready.then(jump); addEventListener("hashchange", jump);
+const me = location.pathname.split("/").pop();
+document.querySelectorAll(".nav a").forEach(a => { if (a.getAttribute("href") === me) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>
