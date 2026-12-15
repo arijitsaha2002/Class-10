@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলা — পড়ার গাছ</title>
+<meta name="claude:search" content="A printable Bengali study tree for Madhyamik Bengali (বাংলা): every story, poem, essay, drama and Koni, plus grammar and writing, down to single revision facts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy revision chart for a Madhyamik (WBBSE Class X) student
+   IDEA: a printed syllabus tree pinned above a study desk
+   PICTURE: root, a trunk splitting into columns, numbered chapters, topics on elbow lines, and every last leaf a single fact to remember
+   COLOUR and TYPE: white paper, navy ink, one colour per column; Tiro Bangla for headings, Hind Siliguri for text
+   LAYOUT: A4 sheet, two columns that grow downward; click any branch to hide/show it for self-testing */
+@page{size:A4;margin:12mm}
+:root{color-scheme:light dark;--desk:light-dark(#e6e9ef,#191c23);
+  --paper:#fff;--ink:#1b2235;--mute:#5e677b;--line:#8b95a9;--root:#1b2235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);font:16px/1.4 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+
+/* toolbar (screen only) */
+.bar{max-width:210mm;margin:16px auto 10px;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:light-dark(#4b5466,#a3abbd);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{color:inherit;text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid light-dark(#c5ccd8,#3a4150)}
+.nav a[aria-current]{background:light-dark(#1b2235,#e6e9ef);color:light-dark(#fff,#1b2235);border-color:transparent}
+.acts{display:flex;gap:6px}
+.acts button{font:inherit;font-size:13.5px;padding:4px 11px;border-radius:7px;border:1px solid light-dark(#c5ccd8,#3a4150);background:light-dark(#fff,#242833);color:light-dark(#1b2235,#e6e9ef);cursor:pointer}
+.acts .pdf{background:#1f5fbf;color:#fff;border-color:transparent;font-weight:600}
+.bar .nav+.nav{flex-basis:100%}
+.hint{max-width:210mm;margin:0 auto 10px;padding:0 12px;color:light-dark(#4b5466,#a3abbd);font-size:13.5px}
+
+.sheet{width:min(210mm,100% - 24px);margin:0 auto 32px;background:var(--paper);color:var(--ink);
+  padding:clamp(18px,4vw,14mm) clamp(12px,3.5vw,12mm);border-radius:4px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+
+/* header + root */
+.top{text-align:center}
+.kicker{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.root{display:inline-block;background:var(--root);color:#fff;font:400 clamp(26px,5vw,34px)/1.15 "Tiro Bangla",serif;padding:10px 34px;border-radius:14px}
+.trunk{width:2px;height:20px;background:var(--line);margin:0 auto}
+
+/* columns */
+.subjects{--n:2;--gap:8mm;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--gap);position:relative;padding-top:20px}
+.subjects::before{content:"";position:absolute;top:0;height:2px;background:var(--line);
+  left:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n)))}
+.col{position:relative}
+.col::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line);transform:translateX(-1px)}
+.phy{--c:#1f5fbf;--cbg:#eaf1fd}
+.che{--c:#cf5c0c;--cbg:#fdf0e6}
+.grn{--c:#1d8a5a;--cbg:#e7f6ee}
+.tea{--c:#0f7c86;--cbg:#e4f5f6}
+.pur{--c:#6a3fb5;--cbg:#f1ebfb}
+.red{--c:#b0353a;--cbg:#fbeced}
+.brn{--c:#8a5a14;--cbg:#f8f0e2}
+.subj{display:block;text-align:center;background:var(--c);color:#fff;font:400 20px/1.25 "Tiro Bangla",serif;padding:8px 12px;border-radius:10px}
+.grp{margin:16px 0 0 4px;padding:0 0 3px 6px;font-weight:700;font-size:15px;color:var(--c);border-bottom:1.5px dashed color-mix(in srgb,var(--c) 50%,#fff)}
+
+/* indented tree with elbow lines */
+.tree,.tree ul{list-style:none;margin:0;padding:0 0 0 20px}
+.tree{padding-left:18px;margin-left:14px}
+.tree li{position:relative;padding:5px 0 0}
+.tree li::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:2px solid var(--c)}
+.tree li:last-child::before{bottom:auto;height:var(--mid)}
+.tree li::after{content:"";position:absolute;left:-14px;top:var(--mid);width:11px;border-top:2px solid var(--c)}
+.tree>li{--mid:22px}
+.tree>li:first-child{padding-top:12px;--mid:29px}
+.tree ul li{--mid:17px}
+.tree ul li::before,.tree ul li::after{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.tree ul ul li{--mid:14px}
+.tree li:not(:has(>ul)){break-inside:avoid}
+
+.ch{display:inline-block;max-width:100%;background:var(--cbg);border:1.5px solid var(--c);border-radius:8px;padding:4px 11px;font-weight:600;font-size:16px;line-height:22px}
+.ch .no{color:var(--c);font-weight:700}
+.tp{display:inline-block;max-width:100%;border:1px solid #d5dae4;border-radius:6px;padding:2px 8px;font-size:14.5px;line-height:20px;background:#fff;font-weight:600}
+.tree ul ul .tp{border:0;padding:1px 3px;font-size:13.5px;line-height:18px;font-weight:500}
+.tp .k{font-weight:600}
+.tp .v{font-weight:400;color:var(--mute)}
+.tree ul ul .tp:not(:has(.k)){color:#2d3548}
+.tg{cursor:pointer;user-select:none}
+.tg::after{content:" ▾";color:var(--c);font-size:.75em;font-weight:700}
+li.shut>.tg::after{content:" ▸ …"}
+li.shut>ul{display:none}
+.tree li:target>.ch{outline:3px solid var(--c);outline-offset:2px}
+.tree>li{scroll-margin-top:16px}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 0 16px}
+
+.foot{margin-top:9mm;padding-top:6px;border-top:1px dashed #cfd5df;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+
+@media(max-width:640px){
+  .subjects{grid-template-columns:minmax(0,1fr);gap:22px}
+  .subjects::before,.col::before{display:none}
+}
+@media print{
+  body{background:#fff}
+  .bar,.hint{display:none}
+  .sheet{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  .subjects{--gap:6mm;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:0 var(--gap)}
+  .subjects::before,.col::before{display:block!important}
+  .tg::after{content:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <nav class="nav" aria-label="বিষয়">
+    <a href="index.html">⌂ হোম</a>
+    <a href="bangla-tree.html">বাংলা</a>
+    <a href="english-tree.html">English</a>
+    <a href="ganit-tree.html">গণিত</a>
+    <a href="bhouto-bigyan-tree.html">ভৌত বিজ্ঞান</a>
+    <a href="jibon-bigyan-tree.html">জীবন বিজ্ঞান</a>
+    <a href="itihas-tree.html">ইতিহাস</a>
+    <a href="bhugol-tree.html">ভূগোল</a>
+  </nav>
+  <nav class="nav" aria-label="অংশ">
+    <a href="bangla-tree.html">পড়ার গাছ</a>
+    <a href="bangla-short.html">সংক্ষিপ্ত প্রশ্নোত্তর</a>
+    <a href="bangla-saq.html">২–৩ নম্বরের প্রশ্ন</a>
+    <a href="bangla-broad.html">রচনাধর্মী প্রশ্ন</a>
+  </nav>
+  <div class="acts">
+    <button type="button" id="openAll">সব খোলো</button>
+    <button type="button" id="closeAll">শুধু অধ্যায়</button>
+    <button type="button" class="pdf" onclick="print()">⤓ PDF সেভ করো</button>
+  </div>
+</div>
+<p class="hint">রিভিশনের নিয়ম: যেকোনো শাখায় ক্লিক করলে তার ভেতরের পয়েন্ট লুকোবে — আগে নিজে মনে করো, তারপর আবার ক্লিক করে মিলিয়ে নাও। শেষ পাতাগুলো (leaf) এক-একটি মনে রাখার মতো তথ্য।</p>
+<main class="sheet">
+  <header class="top">
+    <p class="kicker">মাধ্যমিক (WBBSE) · দশম শ্রেণি</p>
+    <div class="root" id="root"></div>
+    <div class="trunk"></div>
+  </header>
+  <section class="subjects" id="subjects"></section>
+  <footer class="foot"><span>নাম: ______________________</span><span>তারিখ: ____________</span></footer>
+</main>
+<script>
+{
+/* ===== এখানে বিষয়বস্তু লেখা হবে (content goes here) =====
+   প্রতিটি কলামে children (অথবা groups → children)-এর ভেতরে অধ্যায়, অধ্যায়ের children-এ টপিক।
+   no: পাঠ্যবইয়ের অধ্যায় নম্বর (না দিলে নিজে থেকে ১, ২, ৩…)।
+   শেষ পাতায় "বিষয় — তথ্য" লিখলে বিষয়টি গাঢ় আর তথ্যটি হালকা রঙে দেখাবে। */
+const DATA = {
+  name: "বাংলা",
+  bnDigits: true,
+  children: [
+    { name: "সাহিত্য সঞ্চয়ন", cls: "red", groups: [
+      { name: "গল্প", children: [
+        { name: "জ্ঞানচক্ষু", children: [
+          { name: "লেখক — আশাপূর্ণা দেবী" },
+          { name: "চরিত্র — তপন, ছোটোমাসি, নতুন মেসোমশাই (লেখক), মামা-মামি" },
+          { name: "মামাবাড়িতে — নতুন মেসো একজন সত্যিকারের লেখক দেখে তপন অবাক" },
+          { name: "আবিষ্কার — লেখকরা আকাশ থেকে পড়া জীব নয়, সাধারণ মানুষ" },
+          { name: "তপনের গল্প — প্রথম দিন স্কুলে ভরতির অভিজ্ঞতা নিয়ে লেখে" },
+          { name: "মেসোর প্রতিশ্রুতি — ‘সন্ধ্যাতারা’ পত্রিকায় ছাপিয়ে দেবেন" },
+          { name: "ছাপার পর — গল্পটি মেসো আগাগোড়া ‘কারেকশন’ করে দিয়েছেন ; তপনের নিজের লেখা নেই" },
+          { name: "সবার প্রশংসা — মেসোর কৃতিত্বের কথাই সবাই বলে" },
+          { name: "জ্ঞানচক্ষু খোলা — তপন অপমানিত বোধ করে, দুঃখে কাঁদে" },
+          { name: "সিদ্ধান্ত — লেখা ছাপতে দিলে নিজে গিয়ে দেবে, নিজের লেখাই ছাপা হবে" },
+          { name: "নামকরণ — তপনের নতুন উপলব্ধিই ‘জ্ঞানচক্ষু’" }
+        ]},
+        { name: "বহুরূপী", children: [
+          { name: "লেখক — সুবোধ ঘোষ" },
+          { name: "চরিত্র — হরিদা (বহুরূপী), কথক ও তাঁর বন্ধুরা, জগদীশবাবু" },
+          { name: "হরিদার জীবন — গরিব ; বাঁধা চাকরি করেন না, বহুরূপী সেজে রোজগার" },
+          { name: "সাজ — পাগল, বাইজি, বাউল, কাপালিক, পুলিশ ইত্যাদি" },
+          { name: "পুলিশ সাজে — দয়ালবাবুর লিচুবাগানে স্কুলের ছেলেদের ধরে ; মাস্টারমশাইয়ের কাছ থেকে আট আনা ঘুষ" },
+          { name: "জগদীশবাবু — ধনী, কৃপণ ; বাড়িতে হিমালয় থেকে আসা সন্ন্যাসী ছিলেন" },
+          { name: "বিরাগীর সাজ — সাদা উত্তরীয়, খালি গা, শুকনো চেহারা ; জগদীশবাবুর বাড়িতে" },
+          { name: "প্রণামী প্রত্যাখ্যান — একশো এক টাকা নিয়ে যেতে বললেও নেননি" },
+          { name: "হরিদার যুক্তি — সাজ নষ্ট হয়ে যাবে ; খাঁটি বিরাগী টাকা ছোঁয় না" },
+          { name: "শেষ কথা — ‘অদৃষ্ট কখনও হরিদার এই ভুল ক্ষমা করবে না’" },
+          { name: "শিক্ষা — শিল্পীর সততা ও শিল্পের প্রতি নিষ্ঠা" }
+        ]},
+        { name: "পথের দাবী", children: [
+          { name: "লেখক — শরৎচন্দ্র চট্টোপাধ্যায় ; ‘পথের দাবী’ উপন্যাসের অংশ" },
+          { name: "স্থান — বর্মা (রেঙ্গুন)" },
+          { name: "চরিত্র — অপূর্ব, গিরীশ মহাপাত্র, নিমাইবাবু (পুলিশ কর্তা), রামদাস তলওয়ারকর" },
+          { name: "পুলিশ স্টেশন — রাজবিদ্রোহী সব্যসাচী মল্লিককে খোঁজা হচ্ছে" },
+          { name: "গিরীশ মহাপাত্র — রোগা, কাশিগ্রস্ত, অদ্ভুত পোশাক ; আসলে ছদ্মবেশী সব্যসাচী" },
+          { name: "নিমাইবাবু — তাকে নিরীহ ভেবে ছেড়ে দেন" },
+          { name: "অপূর্বর অপমান — স্টেশনে ফিরিঙ্গি ছেলেরা অপমান করে, বিনা দোষে বের করে দেয়" },
+          { name: "অপূর্বর মনোভাব — বিদেশি শাসনের প্রতি ক্ষোভ ; সব্যসাচীর প্রতি শ্রদ্ধা" },
+          { name: "বিষয় — দেশপ্রেম ও পরাধীনতার যন্ত্রণা" }
+        ]},
+        { name: "অদল বদল", children: [
+          { name: "লেখক — পান্নালাল প্যাটেল (গুজরাটি গল্পের অনুবাদ)" },
+          { name: "চরিত্র — অমৃত, ইসাব, অমৃতের মা, ইসাবের বাবা হাসান, কালিয়া" },
+          { name: "জামা — অমৃত ও ইসাবের একই রকম নতুন জামা" },
+          { name: "কুস্তি — কালিয়ার সঙ্গে লড়াইয়ে অমৃতের জামা ছিঁড়ে যায়" },
+          { name: "বদল — মায়ের মারের হাত থেকে বাঁচাতে ইসাব নিজের জামা অমৃতকে দেয়" },
+          { name: "বড়দের উপলব্ধি — দুই বন্ধুর ভালোবাসা দেখে বড়রাও লজ্জিত ও মুগ্ধ ; দুজনের নাম হয় ‘অদল-বদল’" },
+          { name: "বিষয় — হিন্দু-মুসলিম সম্প্রীতি ও বন্ধুত্ব" }
+        ]},
+        { name: "নদীর বিদ্রোহ", children: [
+          { name: "লেখক — মানিক বন্দ্যোপাধ্যায়" },
+          { name: "চরিত্র — নদেরচাঁদ (স্টেশনমাস্টার)" },
+          { name: "নদীর প্রতি টান — নদীর ধারে জন্ম ও বড় হওয়া, নদীকে ভালোবাসে" },
+          { name: "বর্ষার নদী — পাঁচ দিনের বৃষ্টিতে নদী ফুলে উঠেছে, উন্মত্ত" },
+          { name: "ব্রিজ — মানুষ বাঁধ ও ব্রিজ দিয়ে নদীকে বন্দি করেছে" },
+          { name: "বিদ্রোহ — নদী যেন বন্দিদশার বিরুদ্ধে বিদ্রোহ করছে" },
+          { name: "চিঠি — স্ত্রীকে লেখা চিঠি জলে ফেলে দেয়" },
+          { name: "পরিণতি — রেললাইন ধরে ফেরার পথে ট্রেনের চাকায় নদেরচাঁদের মৃত্যু" },
+          { name: "বিষয় — প্রকৃতির উপর মানুষের যন্ত্রসভ্যতার আধিপত্য ও প্রকৃতির প্রতিশোধ" }
+        ]}
+      ]},
+      { name: "কবিতা", children: [
+        { name: "অসুখী একজন", children: [
+          { name: "কবি — পাবলো নেরুদা ; অনুবাদ নবারুণ ভট্টাচার্য" },
+          { name: "কথক — যুদ্ধের আগে বাড়ি ছেড়ে চলে যায়" },
+          { name: "মেয়েটি — দরজায় দাঁড়িয়ে চিরকাল অপেক্ষা করে" },
+          { name: "সময়ের বয়ে যাওয়া — একটা কুকুর, এক সন্ন্যাসিনী চলে গেল ; সপ্তাহ ও বছর কাটল" },
+          { name: "যুদ্ধ — ‘রক্তের এক আগ্নেয় পাহাড়’ ; শহর ও বাড়ি ধ্বংস" },
+          { name: "দেবতারা — শান্ত হলুদ দেবতারাও টুকরো টুকরো হয়ে গেল" },
+          { name: "শেষ — সব ধ্বংস হলেও মেয়েটি এখনও অপেক্ষা করে" },
+          { name: "বিষয় — যুদ্ধের ধ্বংস ও ভালোবাসার অপেক্ষা" }
+        ]},
+        { name: "আফ্রিকা", children: [
+          { name: "কবি — রবীন্দ্রনাথ ঠাকুর ; ‘পত্রপুট’ কাব্যগ্রন্থ" },
+          { name: "প্রেক্ষাপট — ইতালির আবিসিনিয়া (ইথিওপিয়া) আক্রমণ" },
+          { name: "আফ্রিকার জন্ম — স্রষ্টা পৃথিবীর বুক থেকে ছিনিয়ে নিয়ে ঘন অরণ্যে রেখেছিলেন" },
+          { name: "ছায়াবৃতা — রহস্যময়, ভয়ংকর রূপে নিজেকে লুকিয়ে রেখেছিল" },
+          { name: "সভ্যতার আক্রমণ — ‘সভ্যের বর্বর লোভ’ নিয়ে এল মানুষ-ধরার দল" },
+          { name: "অত্যাচার — রক্ত ও অশ্রুতে আফ্রিকার পথের ধুলো কাদা হল" },
+          { name: "আহ্বান — ‘দাঁড়াও ওই মানহারা মানবীর দ্বারে ; বলো ‘ক্ষমা করো’’" },
+          { name: "শেষ বাণী — ‘সেই হোক তোমার সভ্যতার শেষ পুণ্যবাণী’" },
+          { name: "বিষয় — সাম্রাজ্যবাদের নিন্দা ও মানবতার আহ্বান" }
+        ]},
+        { name: "আয় আরো বেঁধে বেঁধে থাকি", children: [
+          { name: "কবি — শঙ্খ ঘোষ" },
+          { name: "বিপদ — ডানে ধস, বাঁয়ে গিরিখাদ, মাথায় বোমারু" },
+          { name: "অবস্থা — ‘আমাদের পথ নেই আর’ ; শিশুর শব, ভিটেমাটি হারানো" },
+          { name: "প্রতিজ্ঞা — একসঙ্গে বেঁধে বেঁধে থাকলেই বাঁচা সম্ভব" },
+          { name: "বিষয় — বিপন্ন সময়ে ঐক্য ও সংহতি" }
+        ]},
+        { name: "অভিষেক", children: [
+          { name: "কবি — মাইকেল মধুসূদন দত্ত ; ‘মেঘনাদবধ কাব্য’ প্রথম সর্গ" },
+          { name: "ছন্দ — অমিত্রাক্ষর ছন্দ" },
+          { name: "প্রমোদকানন — ইন্দ্রজিৎ প্রমীলার সঙ্গে প্রমোদকাননে" },
+          { name: "সংবাদদাত্রী — দেবী লক্ষ্মী ধাত্রী প্রভাষার রূপে আসেন" },
+          { name: "সংবাদ — ভাই বীরবাহুর মৃত্যু ; রাম আবার বেঁচে উঠেছেন" },
+          { name: "ইন্দ্রজিতের প্রতিক্রিয়া — ‘ধিক্ মোরে’ ; যুদ্ধসাজে লঙ্কায় ফেরা" },
+          { name: "রাবণের সঙ্গে দেখা — রাবণ নিজে যুদ্ধে যেতে প্রস্তুত" },
+          { name: "অভিষেক — রাবণ গঙ্গাজলে ইন্দ্রজিৎকে সেনাপতি পদে অভিষিক্ত করেন" },
+          { name: "নিকুম্ভিলা যজ্ঞ — পরদিন সকালে যজ্ঞ শেষ করে যুদ্ধে যাওয়ার পরামর্শ" },
+          { name: "বিষয় — দেশপ্রেম, বীরত্ব ও কর্তব্যবোধ" }
+        ]},
+        { name: "প্রলয়োল্লাস", children: [
+          { name: "কবি — কাজী নজরুল ইসলাম ; ‘অগ্নিবীণা’ কাব্যগ্রন্থ" },
+          { name: "শুরু — ‘তোরা সব জয়ধ্বনি কর’" },
+          { name: "নতুনের আগমন — ‘ঐ নূতনের কেতন ওড়ে কালবোশেখির ঝড়’" },
+          { name: "প্রলয়ের রূপ — মহাকাল, ধূমকেতু, ঝড়, সমুদ্র ; ভয়ংকর মূর্তি" },
+          { name: "ভাঙা ও গড়া — ‘ভেঙে আবার গড়তে জানে সে চিরসুন্দর’" },
+          { name: "বিষয় — ধ্বংসের মধ্যেই নতুন সৃষ্টি ; বিপ্লব ও স্বাধীনতার আহ্বান" }
+        ]},
+        { name: "সিন্ধুতীরে", children: [
+          { name: "কবি — সৈয়দ আলাওল ; ‘পদ্মাবতী’ কাব্য" },
+          { name: "ঘটনা — সমুদ্রে ঝড়ে জাহাজডুবি ; পদ্মাবতী অচেতন অবস্থায় সিন্ধুতীরে ভেসে আসেন" },
+          { name: "উদ্ধার — সমুদ্রকন্যা পদ্মা ও সখীরা তাঁকে উদ্ধার করে সেবা করেন" },
+          { name: "দিব্যপুরী — সমুদ্রতীরে পদ্মার মনোরম উদ্যান-নগরী" },
+          { name: "বিষয় — মানবিকতা ও সেবা" }
+        ]},
+        { name: "অস্ত্রের বিরুদ্ধে গান", children: [
+          { name: "কবি — জয় গোস্বামী" },
+          { name: "আহ্বান — ‘অস্ত্র ফেলো, অস্ত্র রাখো গানের দুটি পায়ে’" },
+          { name: "গানের শক্তি — গান হল বর্ম ; অস্ত্রের বিরুদ্ধে গানই অস্ত্র" },
+          { name: "গানের রূপ — ‘গান দাঁড়াল ঋষিবালক’" },
+          { name: "বিষয় — হিংসার বিরুদ্ধে শিল্প ও শান্তির জয়" }
+        ]}
+      ]},
+      { name: "প্রবন্ধ", children: [
+        { name: "হারিয়ে যাওয়া কালি কলম", children: [
+          { name: "লেখক — শ্রীপান্থ (নিখিল সরকার)" },
+          { name: "প্রেক্ষাপট — কম্পিউটারের যুগে কলম হারিয়ে যাচ্ছে" },
+          { name: "পুরোনো কলম — বাঁশের কলম, খাগের কলম, পাখির পালক, নলখাগড়া" },
+          { name: "কালি তৈরি — ‘তিল ত্রিফলা শিমুল ছালা / ছাগ দুগ্ধে করি মেলা / লৌহপাত্রে লোহায় ঘষি / ছিঁড়ে পত্র না ছাড়ে মসি’" },
+          { name: "ফাউন্টেন পেন — আবিষ্কারক লুইস অ্যাডসন ওয়াটারম্যান" },
+          { name: "প্রবাদ — ‘কালি কলম মন, লেখে তিনজন’" },
+          { name: "বিষয় — হারিয়ে যাওয়া লেখার উপকরণের প্রতি লেখকের মমতা" }
+        ]},
+        { name: "বাংলা ভাষায় বিজ্ঞান", children: [
+          { name: "লেখক — রাজশেখর বসু" },
+          { name: "দুই ধরনের পাঠক — যারা ইংরেজি জানে না এবং যারা ইংরেজি জানে" },
+          { name: "সমস্যা — পারিভাষিক শব্দের অভাব ; ইংরেজির আক্ষরিক অনুবাদে দুর্বোধ্য ভাষা" },
+          { name: "পরামর্শ — সহজ, স্পষ্ট ভাষা ; অলংকার ও রূপক বর্জন ; দরকারে ইংরেজি শব্দ রাখা" },
+          { name: "বিষয় — মাতৃভাষায় বিজ্ঞানচর্চার প্রয়োজনীয়তা" }
+        ]}
+      ]}
+    ]},
+    { name: "সহায়ক পাঠ · ব্যাকরণ · নির্মিতি", cls: "pur", groups: [
+      { name: "নাটক", children: [
+        { name: "সিরাজদ্দৌলা", children: [
+          { name: "নাট্যকার — শচীন্দ্রনাথ সেনগুপ্ত" },
+          { name: "প্রেক্ষাপট — পলাশির যুদ্ধের (1757) আগে নবাবের দরবার" },
+          { name: "সিরাজের পক্ষে — মীরমদন, মোহনলাল ; স্ত্রী লুৎফা" },
+          { name: "ষড়যন্ত্রকারী — মীরজাফর, জগৎশেঠ, রাজবল্লভ, রায়দুর্লভ, ঘসেটি বেগম" },
+          { name: "ইংরেজ — ওয়াটস (দরবার থেকে বিতাড়িত)" },
+          { name: "সিরাজের আবেদন — ‘বাংলা শুধু হিন্দুর নয়, বাংলা শুধু মুসলমানের নয়…’ — ঐক্যের ডাক" },
+          { name: "ঘসেটি বেগম — সিরাজের প্রতি তীব্র ঘৃণা ও অভিশাপ" },
+          { name: "বিষয় — দেশপ্রেম, বিশ্বাসঘাতকতা ও সিরাজের ট্র্যাজেডি" }
+        ]}
+      ]},
+      { name: "সহায়ক পাঠ", children: [
+        { name: "কোনি", children: [
+          { name: "লেখক — মতি নন্দী ; উপন্যাস" },
+          { name: "কোনি — কনকচাঁপা পাল ; গরিব বস্তির মেয়ে, অদম্য জেদ" },
+          { name: "ক্ষিদ্দা — ক্ষিতীশ সিংহ, সাঁতারের কোচ ; জুপিটার ক্লাব" },
+          { name: "প্রথম দেখা — বারুণীর দিনে গঙ্গায় আম কুড়োনোর সময়" },
+          { name: "লীলাবতী — ক্ষিদ্দার স্ত্রী" },
+          { name: "প্রতিদ্বন্দ্বী — হিয়া মিত্র ; অ্যাপোলো ক্লাব" },
+          { name: "বাধা — ক্লাবের রাজনীতি, দারিদ্র্য, অপমান" },
+          { name: "মূলমন্ত্র — ‘ফাইট, কোনি, ফাইট’" },
+          { name: "পরিণতি — জাতীয় সাঁতার চ্যাম্পিয়নশিপে (মাদ্রাজ) রিলেতে বাংলাকে জেতায়" },
+          { name: "বিষয় — অধ্যবসায়, পরিশ্রম ও লড়াই করে জেতা" }
+        ]}
+      ]},
+      { name: "ব্যাকরণ", children: [
+        { name: "কারক ও অকারক সম্পর্ক", children: [
+          { name: "কারক — ক্রিয়ার সঙ্গে নামপদের সম্পর্ক" },
+          { name: "কর্তৃকারক — যে কাজ করে (রাম বই পড়ে)" },
+          { name: "কর্মকারক — যাকে বা যা অবলম্বন করে কাজ (রাম বই পড়ে)" },
+          { name: "করণকারক — যার সাহায্যে কাজ (কলম দিয়ে লেখে)" },
+          { name: "নিমিত্তকারক — যার জন্য কাজ (গরিবকে দান করো)" },
+          { name: "অপাদানকারক — যা থেকে কিছু বিচ্যুত বা উৎপন্ন (গাছ থেকে পাতা পড়ে)" },
+          { name: "অধিকরণকারক — কাজের স্থান, কাল বা বিষয় (বাড়িতে আছে)" },
+          { name: "অকারক — সম্বন্ধপদ ও সম্বোধনপদ ; ক্রিয়ার সঙ্গে সম্পর্ক নেই" },
+          { name: "বিভক্তি ও অনুসর্গ — বিভক্তি পদের সঙ্গে যুক্ত (-কে, -এ, -র) ; অনুসর্গ আলাদা বসে (দিয়ে, থেকে, জন্য)" }
+        ]},
+        { name: "সমাস", children: [
+          { name: "সংজ্ঞা — অর্থসম্বন্ধযুক্ত একাধিক পদ মিলে একপদ হওয়া" },
+          { name: "দ্বন্দ্ব — উভয় পদের অর্থ প্রধান (মা ও বাবা = মা-বাবা)" },
+          { name: "কর্মধারয় — বিশেষ্য-বিশেষণের সম্পর্ক, পরপদ প্রধান (নীল যে পদ্ম = নীলপদ্ম)" },
+          { name: "তৎপুরুষ — পূর্বপদের বিভক্তি লোপ, পরপদ প্রধান (রথকে দেখা = রথদেখা)" },
+          { name: "দ্বিগু — সংখ্যাবাচক পূর্বপদ, সমাহার বোঝায় (তিন ফলের সমাহার = ত্রিফলা)" },
+          { name: "বহুব্রীহি — অন্য পদের অর্থ প্রধান (দশ আনন যার = দশানন)" },
+          { name: "অব্যয়ীভাব — পূর্বপদ অব্যয় (ভিক্ষার অভাব = দুর্ভিক্ষ)" },
+          { name: "বাক্যাশ্রয়ী — গোটা বাক্যাংশ একপদ (সব-পেয়েছির-দেশ)" }
+        ]},
+        { name: "বাক্য", children: [
+          { name: "উদ্দেশ্য ও বিধেয় — যার সম্বন্ধে বলা হয় ও যা বলা হয়" },
+          { name: "সরল বাক্য — একটি সমাপিকা ক্রিয়া" },
+          { name: "জটিল বাক্য — একটি প্রধান খণ্ডবাক্য ও এক বা একাধিক আশ্রিত খণ্ডবাক্য (যে…সে, যদি…তবে)" },
+          { name: "যৌগিক বাক্য — একাধিক স্বাধীন বাক্য সংযোজক অব্যয়ে যুক্ত (এবং, কিন্তু, অথবা)" },
+          { name: "অর্থ অনুযায়ী — নির্দেশক (হ্যাঁ ও না), প্রশ্নবোধক, অনুজ্ঞাসূচক, প্রার্থনাসূচক, বিস্ময়সূচক" },
+          { name: "বাক্য পরিবর্তন — অর্থ না বদলে গঠন বা ধরন বদলানো" }
+        ]},
+        { name: "বাচ্য", children: [
+          { name: "কর্তৃবাচ্য — কর্তার প্রাধান্য (রাম বই পড়ে)" },
+          { name: "কর্মবাচ্য — কর্মের প্রাধান্য (রামের দ্বারা বই পড়া হয়)" },
+          { name: "ভাববাচ্য — ক্রিয়ার ভাবের প্রাধান্য (আমার যাওয়া হবে না)" },
+          { name: "কর্মকর্তৃবাচ্য — কর্ম কর্তার মতো আচরণ করে (বাঁশি বাজে)" },
+          { name: "বাচ্য পরিবর্তন — দ্বারা, দিয়ে, কর্তৃক যোগ করে" }
+        ]}
+      ]},
+      { name: "নির্মিতি", children: [
+        { name: "প্রবন্ধ রচনা", children: [
+          { name: "কাঠামো — ভূমিকা → মূল বক্তব্য (উপশিরোনাম দিয়ে) → উপসংহার" },
+          { name: "ধরন — বিজ্ঞান, পরিবেশ, সমাজ, খেলা, মনীষী, অভিজ্ঞতা" },
+          { name: "পরামর্শ — উদ্ধৃতি ও তথ্য দিলে লেখা জোরালো হয়" }
+        ]},
+        { name: "প্রতিবেদন রচনা", children: [
+          { name: "শিরোনাম — সংক্ষিপ্ত ও আকর্ষণীয়" },
+          { name: "শুরু — স্থান ও তারিখ ; নিজস্ব সংবাদদাতা" },
+          { name: "বিষয় — কী, কখন, কোথায়, কে, কেন, কীভাবে" },
+          { name: "ভাষা — তথ্যনিষ্ঠ, নিরপেক্ষ, অতীত কালে" }
+        ]},
+        { name: "সংলাপ রচনা", children: [
+          { name: "ধরন — দুজনের কথোপকথন ; নাম ও কোলন দিয়ে" },
+          { name: "ভাষা — সহজ, স্বাভাবিক চলিত ভাষা ; বিষয়ের মধ্যে থাকা" }
+        ]},
+        { name: "অনুবাদ", children: [
+          { name: "কাজ — ইংরেজি অনুচ্ছেদ বাংলায় অনুবাদ" },
+          { name: "নিয়ম — আক্ষরিক নয়, ভাবানুবাদ ; বাংলা বাক্যের স্বাভাবিক গঠন" }
+        ]}
+      ]}
+    ]}
+  ]
+};
+/* ========================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = s => String(s).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const txt = s => DATA.bnDigits ? bn(s) : String(s);
+const label = (name) => {
+  const s = txt(name), i = s.indexOf(" — ");
+  return i < 0 ? esc(s) : `<span class="k">${esc(s.slice(0, i))}</span><span class="v"> — ${esc(s.slice(i + 3))}</span>`;
+};
+const branch = (n, depth, num, id) => {
+  const kids = n.children || [];
+  const tg = kids.length ? " tg" : "";
+  const lab = depth === 0
+    ? `<span class="ch${tg}"><span class="no">${DATA.latinNo ? num : bn(num)}.</span> ${esc(txt(n.name))}</span>`
+    : `<span class="tp${tg}">${label(n.name)}</span>`;
+  return `<li${id ? ` id="${id}"` : ""}>${lab}${kids.length ? `<ul>${kids.map(k => branch(k, depth + 1)).join("")}</ul>` : ""}</li>`;
+};
+document.getElementById("root").textContent = DATA.name;
+const subs = document.getElementById("subjects");
+subs.style.setProperty("--n", Math.max(1, DATA.children.length));
+subs.innerHTML = DATA.children.map((s, ci) => {
+  let auto = 0;
+  const groups = s.groups || [{ children: s.children || [] }];
+  const body = groups.map(g => {
+    const kids = g.children || [];
+    return (g.name ? `<div class="grp">${esc(g.name)}</div>` : "") +
+      (kids.length ? `<ul class="tree">${kids.map(k => { const n = k.no ?? ++auto; return branch(k, 0, n, `c${ci + 1}-${n}`); }).join("")}</ul>` : `<p class="empty">অধ্যায় শীঘ্রই যোগ হবে</p>`);
+  }).join("");
+  return `<div class="col ${esc(s.cls || "")}"><div class="subj">${esc(s.name)}</div>${body}</div>`;
+}).join("");
+
+/* click a branch to hide / show what is under it */
+subs.addEventListener("click", e => {
+  const t = e.target.closest(".tg");
+  if (t) t.parentElement.classList.toggle("shut");
+});
+const all = () => subs.querySelectorAll("li:has(>ul)");
+document.getElementById("openAll").onclick = () => all().forEach(li => li.classList.remove("shut"));
+document.getElementById("closeAll").onclick = () => all().forEach(li => li.classList.add("shut"));
+/* opened from the index with #c1-3 etc.: jump to that chapter */
+const jump = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) { t.classList.remove("shut"); t.scrollIntoView({ block: "start" }); } };
+jump(); document.fonts.ready.then(jump); addEventListener("hashchange", jump);
+const me = location.pathname.split("/").pop();
+document.querySelectorAll(".nav a").forEach(a => { if (a.getAttribute("href") === me) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>
